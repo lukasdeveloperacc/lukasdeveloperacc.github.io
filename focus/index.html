@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>focus · 집중 타이머</title>
+<meta name="description" content="과목을 골라 25분 집중, 오늘 과목별 공부 시간이 쌓이는 뽀모도로 타이머.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111214;--panel:#191b1f;--line:#2a2d33;--ink:#e9e7e2;--mute:#8d9199;--study:#ff8a3d;--rest:#4cc38a;--acc:var(--study)}
+body.rest{--acc:var(--rest)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:520px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;justify-content:space-between;align-items:baseline}
+header h1{font-family:Jua,sans-serif;font-weight:400;font-size:32px;margin:0}
+header a{color:var(--mute);font-size:13px;text-decoration:none}
+#today{color:var(--mute);font-size:14px}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.subjects button{padding:12px 0;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--mute);font-weight:700;transition:background .15s,color .15s,border-color .15s}
+.subjects button[aria-pressed="true"]{background:var(--study);border-color:var(--study);color:#1a1208}
+.timer{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px 16px;text-align:center}
+#status{margin:0;color:var(--acc);font-weight:700}
+#clock{font-family:Jua,sans-serif;font-size:clamp(84px,26vw,128px);line-height:1;margin:14px 0 20px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.ctrl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ctrl button{padding:12px 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:700;min-width:92px}
+.ctrl #start{background:var(--acc);border-color:var(--acc);color:#111}
+.ctrl button:disabled{opacity:.35;cursor:default}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s linear}
+.log{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px}
+.log h2{font-family:Jua,sans-serif;font-weight:400;font-size:22px;margin:0 0 10px}
+.log ul{list-style:none;margin:0;padding:0}
+.log li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-variant-numeric:tabular-nums}
+.log li.empty{color:var(--mute);justify-content:center;border:0}
+.sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700}
+.sum span:last-child{color:var(--study)}
+#copy{margin-top:14px;width:100%;padding:11px;border-radius:12px;border:1px solid var(--line);background:transparent;font-weight:700}
+#msg{min-height:1.5em;margin:8px 0 0;color:var(--mute);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>🔥 focus</h1><span id="today"></span></div>
+    <a href="../">← 작품 모음</a>
+  </header>
+
+  <div class="subjects" id="subjects" role="group" aria-label="과목 고르기"></div>
+
+  <section class="timer" aria-live="polite">
+    <p id="status">과목을 고르고 시작을 눌러</p>
+    <div id="clock">25:00</div>
+    <div class="ctrl">
+      <button id="start">시작</button>
+      <button id="pause" disabled>일시정지</button>
+      <button id="reset">초기화</button>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+  </section>
+
+  <section class="log">
+    <h2>오늘 기록</h2>
+    <ul id="list"></ul>
+    <div class="sum"><span id="total">총 0분</span><span id="pomo">🍅 × 0</span></div>
+    <button id="copy">기록 복사 (Claude에게 붙여 넣기)</button>
+    <p id="msg"></p>
+  </section>
+</div>
+
+<script>
+// 과목 목록: 내 시간표에 맞게 여기만 바꾸면 된다.
+const SUBJECTS=['국어','영어','수학','과학','사회','한국사'];
+const STUDY=25*60, REST=5*60, KEY='focus-log';
+
+const $=id=>document.getElementById(id);
+const dayKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+
+// 저장된 오늘 기록 불러오기 (날짜가 바뀌었으면 0부터)
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.date===dayKey())return s}catch(e){}
+  return {date:dayKey(),sec:{},pomos:0};
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(log))}catch(e){}}
+let log=load();
+
+let subject=null, mode='study', left=STUDY, running=false, last=0, timer=null, sinceSave=0;
+
+const mmss=s=>{s=Math.ceil(s);return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`};
+const hm=s=>{const m=Math.floor(s/60),h=Math.floor(m/60);return h?`${h}시간 ${m%60}분`:`${m}분`};
+
+// 과목 버튼 만들기
+$('subjects').innerHTML=SUBJECTS.map(n=>`<button type="button" aria-pressed="false" data-s="${n}">${n}</button>`).join('');
+$('subjects').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  subject=b.dataset.s;
+  document.querySelectorAll('#subjects button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  drawStatus();
+});
+
+function beep(){
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.35,0.7].forEach(t=>{
+      const o=ac.createOscillator(),g=ac.createGain();
+      o.frequency.value=mode==='rest'?660:880;o.connect(g);g.connect(ac.destination);
+      g.gain.setValueAtTime(0.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+t+0.3);
+      o.start(ac.currentTime+t);o.stop(ac.currentTime+t+0.3);
+    });
+  }catch(e){}
+}
+
+function drawStatus(){
+  if(mode==='rest')$('status').textContent='휴식 중 · 잠깐 쉬어';
+  else if(!subject)$('status').textContent='과목을 고르고 시작을 눌러';
+  else $('status').textContent=running?`공부 중 · ${subject}`:`준비 · ${subject}`;
+}
+function draw(){
+  $('clock').textContent=mmss(left);
+  document.title=running?`${mmss(left)} · focus`:'focus · 집중 타이머';
+  const full=mode==='study'?STUDY:REST;
+  $('prog').style.width=`${(1-left/full)*100}%`;
+  document.body.classList.toggle('rest',mode==='rest');
+  $('start').disabled=running;$('pause').disabled=!running;
+  drawStatus();
+}
+function drawLog(){
+  const rows=Object.entries(log.sec).filter(([,s])=>s>=1).sort((a,b)=>b[1]-a[1]);
+  $('list').innerHTML=rows.length?rows.map(([n,s])=>`<li><span>${n}</span><span>${hm(s)}</span></li>`).join(''):'<li class="empty">아직 기록이 없어</li>';
+  const tot=rows.reduce((a,[,s])=>a+s,0);
+  $('total').textContent=`총 ${hm(tot)}`;
+  $('pomo').textContent=`🍅 × ${log.pomos}`;
+}
+
+function tick(){
+  const now=Date.now(); let dt=(now-last)/1000; last=now;
+  if(log.date!==dayKey()){log={date:dayKey(),sec:{},pomos:0};save()} // 자정이 지나면 새로 시작
+  while(dt>0&&running){
+    const step=Math.min(dt,left); dt-=step; left-=step;
+    if(mode==='study'&&subject){log.sec[subject]=(log.sec[subject]||0)+step;sinceSave+=step}
+    if(left<=0.001){
+      if(mode==='study'){log.pomos++;mode='rest';left=REST}
+      else{mode='study';left=STUDY}
+      beep();save();drawLog();
+    }
+  }
+  if(sinceSave>=5){save();sinceSave=0;drawLog()}
+  draw();
+}
+
+$('start').onclick=()=>{
+  if(mode==='study'&&!subject){$('status').textContent='먼저 과목을 골라 줘';return}
+  running=true;last=Date.now();timer=setInterval(tick,250);draw();
+};
+$('pause').onclick=()=>{tick();running=false;clearInterval(timer);save();drawLog();draw()};
+$('reset').onclick=()=>{if(running)tick();running=false;clearInterval(timer);mode='study';left=STUDY;save();drawLog();draw()};
+
+// 카톡으로 보낼 문장 만들기 (200자 안)
+function message(){
+  const d=new Date(), rows=Object.entries(log.sec).filter(([,s])=>s>=60).sort((a,b)=>b[1]-a[1]);
+  const tot=Object.values(log.sec).reduce((a,s)=>a+s,0);
+  const make=p=>`📚 ${d.getMonth()+1}/${d.getDate()} 공부 기록\n${p.join(' · ')||'기록 없음'}\n총 ${hm(tot)} (🍅 ${log.pomos}개)\n내일도 집중! 🔥`;
+  // 길면 시간이 짧은 과목부터 '기타'로 묶기
+  for(let k=rows.length;k>=0;k--){
+    const parts=rows.slice(0,k).map(([n,s])=>`${n} ${hm(s)}`);
+    const restSec=rows.slice(k).reduce((a,[,s])=>a+s,0);
+    if(restSec)parts.push(`기타 ${hm(restSec)}`);
+    const text=make(parts);
+    if(text.length<=200)return text;
+  }
+  return make([]).slice(0,200);
+}
+$('copy').onclick=async()=>{
+  const t=message();
+  try{await navigator.clipboard.writeText(t);$('msg').textContent='복사했어! Claude에게 "오늘 공부 기록 카톡으로 보내 줘"와 함께 붙여 넣어.'}
+  catch(e){$('msg').textContent=t}
+};
+
+window.addEventListener('beforeunload',()=>{if(running)tick();save()});
+$('today').textContent=new Date().toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+draw();drawLog();
+</script>
+</body>
+</html>
