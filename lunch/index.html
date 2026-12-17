@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘 중식 3D 급식판</title>
+<meta name="claude:search" content="여양고등학교 2026년 12월 18일 중식 메뉴를 3D 스테인리스 급식판 위에 올려 보여 주는 페이지. 마우스나 손가락으로 급식판을 돌리고 확대할 수 있고, 반찬마다 이름표가 붙어 있다. 이름표를 누르면 알레르기 성분이 나온다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15171b);--ink:light-dark(#1b1d21,#f1efe9);--mute:light-dark(#5d6168,#a8acb3);--acc:#e8452c;--card:light-dark(#fff,#1f2228);--line:light-dark(#e4e1da,#2c3038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:4px 0 0;color:var(--mute)}
+.kcal{font-family:Jua,sans-serif;font-size:22px;color:var(--acc)}
+.back{display:inline-block;margin-bottom:8px;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none}
+.back:hover{color:var(--acc)}
+.back:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+<header>
+  <div>
+    <a class="back" href="../">← 작품 목록</a>
+    <h1>12월 18일(금) 중식</h1>
+    <p>끌어서 돌리고, 휠·두 손가락으로 확대해 봐. 이름표를 누르면 알레르기 성분이 나와.</p>
+  </div>
+  <div class="kcal">940.3 kcal</div>
+</header>
+
+<style>
+.stage{position:relative;height:min(72vh,640px);max-width:1240px;margin:0 auto;border-block:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,light-dark(#fff,#262a31),var(--bg) 75%);touch-action:none;overflow:hidden}
+#gl{display:block;width:100%;height:100%}
+#tags{position:absolute;inset:0;pointer-events:none}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;color:inherit}
+.tag span{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgb(0 0 0/.18)}
+.tag.fav span{border-color:var(--acc)}
+.tag.fav span::before{content:"★ ";color:var(--acc)}
+.tag.on span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.tag.on.fav span::before{color:#fff}
+.tag i{width:2px;height:22px;background:var(--ink);opacity:.7}
+.tag.fav i{background:var(--acc);opacity:1}
+.ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+.ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+</style>
+<div class="stage" id="stage">
+  <div id="load">급식판 꺼내는 중…</div>
+  <canvas id="gl"></canvas>
+  <div id="tags"></div>
+  <div class="ctl">
+    <button id="tg" aria-pressed="true">이름표 숨기기</button>
+    <button id="rs">처음 시점</button>
+  </div>
+</div>
+
+<style>
+.info{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
+.info h2{font-size:24px;margin-bottom:10px}
+#detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:150px}
+#detail .nm{font-family:Jua,sans-serif;font-size:30px;line-height:1.1}
+#detail .al{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#detail .al b{font-weight:400;font-size:14px;padding:3px 10px;border-radius:999px;background:light-dark(#fde6e1,#3a2420);color:light-dark(#9a2a17,#ffb4a4)}
+#detail p{margin:8px 0 0;color:var(--mute)}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+li button{width:100%;min-height:44px;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px}
+li button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+li .s{color:var(--acc)}
+.src{max-width:1240px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--mute)}
+</style>
+<section class="info">
+  <div>
+    <h2>고른 반찬</h2>
+    <div id="detail"><p>급식판의 이름표나 오른쪽 메뉴를 눌러 봐.</p></div>
+  </div>
+  <div>
+    <h2>오늘 메뉴 9가지</h2>
+    <ul id="list"></ul>
+  </div>
+</section>
+<p class="src">★ 매운 거·고기 반찬·초코 디저트 좋아하는 취향 기준 추천. 메뉴·알레르기·열량 출처: NEIS 교육정보 개방 포털(여양고등학교, 2026-12-18 중식). 3D 모양은 메뉴 이름을 보고 그린 그림이라 실제 담음새와 다를 수 있어.</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const MENU=[
+ {id:'rice',name:'친환경혼합잡곡밥',al:['대두'],fav:false,p:[-2.4,0.95,1.45]},
+ {id:'soup',name:'한방닭곰탕',al:['대두','닭고기'],fav:false,p:[2.4,1.35,1.45]},
+ {id:'bul',name:'돼지불고기',al:['대두','밀','돼지고기','아황산류','쇠고기'],fav:true,why:'고기 반찬',note:'원래 메뉴명은 "돼지불고기(기사)"이고, (기사) 표기는 학교 자체 표기라 의미 확인 필요',p:[-3.75,0.95,-1.95]},
+ {id:'mtb',name:'미트볼푸실리야채볶음',al:['난류','우유','대두','밀','돼지고기','토마토','아황산류','닭고기','쇠고기'],fav:true,why:'고기 반찬(미트볼)',p:[-1.25,1.45,-1.95]},
+ {id:'jeon',name:'두부계란전/쪽파간장',al:['난류','대두'],fav:false,note:'메뉴명에 붙은 *, ㅅ 표기는 학교 자체 표기라 의미 확인 필요',p:[1.25,0.75,-1.95]},
+ {id:'kim',name:'배추김치',al:[],fav:false,note:'메뉴명에 붙은 *, ㅅ 표기는 학교 자체 표기라 의미 확인 필요',p:[3.75,0.65,-1.95]},
+ {id:'cup',name:'아이스티라미슈 컵케익',al:['난류','우유','대두','밀'],fav:false,p:[7.1,1.4,-1.6]},
+ {id:'mu',name:'무생채',al:[],fav:false,p:[7.1,0.6,1.7]},
+ {id:'tok',name:'네모떡꼬지',al:['대두','밀','아황산류'],fav:false,note:'메뉴명에 붙은 *, ㅅ 표기는 학교 자체 표기라 의미 확인 필요',p:[-7.3,0.85,-0.1]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const stage=document.getElementById('stage'),cv=document.getElementById('gl'),tags=document.getElementById('tags'),list=document.getElementById('list'),detail=document.getElementById('detail');
+list.innerHTML=MENU.map(m=>`<li><button data-id="${m.id}">${m.fav?'<span class="s">★ </span>':''}${esc(m.name)}</button></li>`).join('');
+tags.innerHTML=MENU.map(m=>`<button class="tag${m.fav?' fav':''}" data-id="${m.id}"><span>${esc(m.name.split('/')[0])}</span><i></i></button>`).join('');
+const tagEls=[...tags.children];
+let sel=null;
+function pick(id){
+  sel=id;const m=MENU.find(x=>x.id===id);
+  for(const b of document.querySelectorAll('[data-id]'))b.classList.toggle('on',b.dataset.id===id);
+  detail.innerHTML=`<div class="nm">${m.fav?'<span style="color:var(--acc)">★ </span>':''}${esc(m.name)}</div>`+
+   (m.fav?`<p>추천 이유: ${esc(m.why)}</p>`:'')+
+   (m.al.length?`<p>알레르기 성분</p><div class="al">${m.al.map(a=>`<b>${esc(a)}</b>`).join('')}</div>`:'<p>NEIS에 표시된 알레르기 성분 없음</p>')+
+   (m.note?`<p>${esc(m.note)}</p>`:'');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)pick(b.dataset.id)});
+
+if(!window.THREE){document.getElementById('load').textContent='3D를 불러오지 못했어. 새로고침해 봐.';}
+else{
+document.getElementById('load').remove();
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,0.1,200);
+const HOME=new THREE.Vector3(0,13,15.5),TGT=new THREE.Vector3(0,0,0);
+cam.position.copy(HOME);
+const oc=new THREE.OrbitControls(cam,cv);
+oc.target.copy(TGT);oc.enableDamping=true;oc.minDistance=7;oc.maxDistance=34;oc.maxPolarAngle=1.45;oc.enablePan=false;
+oc.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;oc.autoRotateSpeed=0.6;
+oc.addEventListener('start',()=>oc.autoRotate=false);
+
+S.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,0.75));
+const sun=new THREE.DirectionalLight(0xfff4e6,1.0);
+sun.position.set(-6,14,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+Object.assign(sun.shadow.camera,{left:-12,right:12,top:10,bottom:-10});
+S.add(sun);
+const fill=new THREE.DirectionalLight(0xdbe8ff,0.35);fill.position.set(8,6,-6);S.add(fill);
+
+const M=(c,r=0.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+const add=(g,mat,x,y,z,o={})=>{const me=new THREE.Mesh(g,mat);me.position.set(x,y,z);if(o.r)me.rotation.set(...o.r);if(o.s)me.scale.set(...o.s);me.castShadow=o.cs!==false;me.receiveShadow=true;S.add(me);return me};
+const rnd=(a,b)=>a+Math.random()*(b-a);
+
+// table
+add(new THREE.CylinderGeometry(16,16,0.4,64),M(0xc9a27a,0.85),0,-0.2,0,{cs:false});
+// tray (stainless)
+const steel=M(0xc8cdd2,0.32,0.55);
+add(new THREE.BoxGeometry(10.4,0.16,7.4),steel,0,0.08,0);
+const W=0.16,H=0.55;
+const wall=(w,d,x,z)=>add(new THREE.BoxGeometry(w,H,d),steel,x,H/2,z);
+wall(10.4,W,0,-3.62);wall(10.4,W,0,3.62);wall(W,7.4,-5.12,0);wall(W,7.4,5.12,0);
+wall(10.4,W,0,-0.55);
+[-2.5,0,2.5].forEach(x=>wall(W,3.0,x,-2.08));
+wall(W,4.1,0,1.53);
+
+// ===== FOOD START =====
+// rice compartment: multigrain rice
+add(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),M(0xede5d6,0.9),-2.4,0.16,1.45,{s:[2.0,0.55,1.45]});
+const grain=[0x5b3a4a,0x8a6a3e,0x3a2a2a,0xb08a5a];
+for(let i=0;i<80;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*1.4;const dx=Math.cos(a)*r,dz=Math.sin(a)*r*0.72;const n=Math.hypot(dx/2,dz/1.45);
+ add(new THREE.SphereGeometry(.05,6,4),M(grain[i%4],0.7),-2.4+dx,0.16+0.55*Math.sqrt(Math.max(0,1-n*n))+0.01,1.45+dz,{s:[1,.6,1.6],r:[0,rnd(0,3),0],cs:false});}
+
+// soup bowl: herbal chicken gomtang
+const bowlPts=[];for(let i=0;i<=12;i++){const t=i/12;bowlPts.push(new THREE.Vector2(0.9+1.0*Math.sin(t*1.45),t*1.0));}
+add(new THREE.LatheGeometry(bowlPts,48),new THREE.MeshStandardMaterial({color:0xc8cdd2,roughness:0.3,metalness:0.55,side:THREE.DoubleSide}),2.4,0.16,1.45);
+add(new THREE.CylinderGeometry(1.0,1.0,0.12,40),M(0x6e5a3e,0.8),2.4,0.22,1.45);
+add(new THREE.CylinderGeometry(1.82,1.82,0.04,48),M(0xcfb27e,0.3),2.4,0.95,1.45,{cs:false});
+for(let i=0;i<14;i++){const a=rnd(0,6.28),r=rnd(0,1.3);add(new THREE.BoxGeometry(rnd(.25,.45),.08,rnd(.1,.16)),M(i%3?0xf1e6d0:0xe2cfa8,0.7),2.4+Math.cos(a)*r,0.99,1.45+Math.sin(a)*r,{r:[0,rnd(0,3),0],cs:false});}
+for(let i=0;i<5;i++){const a=rnd(0,6.28),r=rnd(.3,1.3);add(new THREE.SphereGeometry(.12,10,8),M(0x8a2a1e,0.4),2.4+Math.cos(a)*r,1.0,1.45+Math.sin(a)*r,{s:[1,.8,1.35],r:[0,rnd(0,3),0],cs:false});}
+for(let i=0;i<22;i++){const a=rnd(0,6.28),r=rnd(0,1.5);add(new THREE.CylinderGeometry(.06,.06,.03,10,1,true),M(0x5aa63a,0.5),2.4+Math.cos(a)*r,0.985,1.45+Math.sin(a)*r,{cs:false});}
+
+// pork bulgogi (main meat, leftmost side slot)
+const pork=[0x7a2e18,0x8e3a1e,0x6a2614,0x9a4424];
+for(let i=0;i<18;i++)add(new THREE.BoxGeometry(rnd(.55,.85),.07,rnd(.3,.45)),M(pork[i%4],0.4),-3.75+rnd(-.7,.7),rnd(.25,.6),-1.95+rnd(-.9,.9),{r:[rnd(-.5,.5),rnd(0,3),rnd(-.5,.5)]});
+for(let i=0;i<14;i++)add(new THREE.BoxGeometry(rnd(.4,.6),.04,.07),M(0xf0e4c0,0.5),-3.75+rnd(-.65,.65),rnd(.55,.68),-1.95+rnd(-.85,.85),{r:[0,rnd(0,3),0],cs:false});
+for(let i=0;i<24;i++)add(new THREE.CylinderGeometry(.025,.025,rnd(.4,.7),5),M(0x5aa63a,0.6),-3.75+rnd(-.7,.7),rnd(.66,.75),-1.95+rnd(-.85,.85),{r:[rnd(-.2,.2),rnd(0,3.14),Math.PI/2],cs:false});
+
+// meatball fusilli vegetable stir-fry
+const pasta=M(0xe6b85a,0.5);
+for(let i=0;i<22;i++)add(new THREE.TorusGeometry(.12,.05,6,14,rnd(4,6.2)),pasta,-1.25+rnd(-.75,.75),rnd(.25,.5),-1.95+rnd(-.9,.9),{s:[1,1,2.2],r:[rnd(0,3),rnd(0,3),rnd(0,3)]});
+for(let i=0;i<9;i++)add(new THREE.SphereGeometry(.2,14,10),M(i%2?0x6e3a1e:0x7c4422,0.45),-1.25+rnd(-.65,.65),rnd(.42,.6),-1.95+rnd(-.85,.85));
+for(let i=0;i<16;i++)add(new THREE.SphereGeometry(.06,6,4),M(0xc9461f,0.3),-1.25+rnd(-.7,.7),rnd(.5,.62),-1.95+rnd(-.85,.85),{s:[1.6,.4,1.6],cs:false});
+const veg=[0x3f8f2e,0xe8792a,0xf2d24a];
+for(let i=0;i<15;i++)add(new THREE.BoxGeometry(.18,.05,.12),M(veg[i%3],0.5),-1.25+rnd(-.7,.7),rnd(.5,.66),-1.95+rnd(-.85,.85),{r:[0,rnd(0,3),0],cs:false});
+
+// tofu egg jeon + green onion soy dip
+const egg=M(0xf2c64a,0.55),edge=M(0xd8962e,0.6);
+[[0.82,-2.55],[1.62,-2.5],[0.85,-1.75],[1.62,-1.7]].forEach(([x,z],k)=>{const y=.27+k*.04;add(new THREE.BoxGeometry(.72,.18,.55),egg,x,y,z,{r:[0,rnd(-.25,.25),rnd(-.06,.06)]});
+ for(let j=0;j<4;j++)add(new THREE.BoxGeometry(.06,.02,.06),M(0x4f9a33,0.5),x+rnd(-.25,.25),y+.1,z+rnd(-.18,.18),{cs:false});
+ add(new THREE.BoxGeometry(.74,.04,.57),edge,x,y-.08,z,{cs:false});});
+add(new THREE.CylinderGeometry(.3,.24,.16,20),M(0xffffff,0.4),1.25,.26,-0.95);
+add(new THREE.CylinderGeometry(.25,.25,.02,20),M(0x3b1f12,0.2),1.25,.33,-0.95,{cs:false});
+for(let i=0;i<8;i++)add(new THREE.BoxGeometry(.05,.02,.05),M(0x5aa63a,0.5),1.25+rnd(-.16,.16),.345,-0.95+rnd(-.16,.16),{cs:false});
+
+// kimchi
+for(let i=0;i<18;i++){const red=i%3!==0;add(new THREE.BoxGeometry(rnd(.45,.75),.06,rnd(.3,.5)),M(red?0xd2401f:0xe8c27a,0.5),3.75+rnd(-.7,.7),rnd(.2,.42),-1.95+rnd(-.9,.9),{r:[rnd(-.5,.5),rnd(0,3),rnd(-.5,.5)]});}
+
+// dessert plate: ice tiramisu cupcake
+add(new THREE.CylinderGeometry(1.25,1.0,.12,40),M(0xffffff,0.35),7.1,.06,-1.6);
+add(new THREE.CylinderGeometry(.62,.46,.55,24,1,true),new THREE.MeshStandardMaterial({color:0x8a5a34,roughness:0.8,side:THREE.DoubleSide}),7.1,.4,-1.6);
+add(new THREE.CylinderGeometry(.6,.46,.5,24),M(0xc89a6a,0.8),7.1,.38,-1.6);
+add(new THREE.SphereGeometry(.62,24,12,0,Math.PI*2,0,Math.PI/2),M(0xf5ead2,0.6),7.1,.66,-1.6,{s:[1,.75,1]});
+add(new THREE.SphereGeometry(.4,24,8,0,Math.PI*2,0,Math.PI/2),M(0x5a3420,0.95),7.1,.92,-1.6,{s:[1,.35,1],cs:false});
+add(new THREE.BoxGeometry(.4,.08,.18),M(0x3a2216,0.5),7.1,1.15,-1.6,{r:[0,.5,.15],cs:false});
+
+// musaengchae: spicy julienned radish on small plate
+add(new THREE.CylinderGeometry(1.0,.85,.1,36),M(0xffffff,0.35),7.1,.05,1.7);
+for(let i=0;i<40;i++)add(new THREE.BoxGeometry(rnd(.45,.75),.05,.05),M(i%4?0xec7a58:0xf4d8c4,0.5),7.1+rnd(-.55,.55),rnd(.14,.36),1.7+rnd(-.55,.55),{r:[rnd(-.3,.3),rnd(0,3.14),0],cs:false});
+for(let i=0;i<10;i++)add(new THREE.SphereGeometry(.03,6,4),M(0xf7f2e0,0.5),7.1+rnd(-.45,.45),.38,1.7+rnd(-.45,.45),{cs:false});
+
+// square tteok skewers on long plate
+add(new THREE.CylinderGeometry(1,0.85,.1,40),M(0xffffff,0.35),-7.3,.05,0,{s:[1.05,1,2.1]});
+const tteok=M(0xd8643a,0.3),stick=M(0xc49a63,0.8);
+[-7.75,-7.3,-6.85].forEach(x=>{add(new THREE.CylinderGeometry(.03,.03,3.0,6),stick,x,.3,-0.1,{r:[Math.PI/2,0,0]});
+ for(let k=0;k<5;k++)add(new THREE.BoxGeometry(.34,.3,.34),tteok,x,.3,-1.0+k*.42,{r:[0,0,rnd(-.08,.08)]});});
+for(let i=0;i<14;i++)add(new THREE.SphereGeometry(.025,6,4),M(0xf3e6b0,0.5),-7.3+rnd(-.6,.6),.47,-0.1+rnd(-1,1),{cs:false});
+// ===== FOOD END =====
+
+// labels
+const pts=MENU.map(m=>new THREE.Vector3(...m.p));
+let show=true;const v=new THREE.Vector3();
+function place(){const w=stage.clientWidth,h=stage.clientHeight;
+ pts.forEach((p,i)=>{v.copy(p).project(cam);const el=tagEls[i];
+  if(!show||v.z>1){el.style.display='none';return}
+  el.style.display='';el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-100%)`;
+  el.style.zIndex=String(1000-Math.round(v.z*1000));});}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
+ cam.fov=w<600?52:38;cam.updateProjectionMatrix();}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+document.getElementById('tg').onclick=e=>{show=!show;e.currentTarget.textContent=show?'이름표 숨기기':'이름표 보이기';e.currentTarget.setAttribute('aria-pressed',show)};
+document.getElementById('rs').onclick=()=>{cam.position.copy(HOME);oc.target.copy(TGT);oc.update()};
+(function loop(){oc.update();R.render(S,cam);place();requestAnimationFrame(loop)})();
+}
+}
+</script>
+</body>
+</html>
