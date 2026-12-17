@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>오늘 중식 3D 급식판</title>
-<meta name="claude:search" content="여양고등학교 2026년 12월 16일 중식 메뉴를 3D 스테인리스 급식판 위에 올려 보여 주는 페이지. 마우스나 손가락으로 급식판을 돌리고 확대할 수 있고, 반찬마다 이름표가 붙어 있다. 이름표를 누르면 알레르기 성분이 나온다.">
+<meta name="claude:search" content="여양고등학교 2026년 12월 17일 중식 메뉴를 3D 스테인리스 급식판 위에 올려 보여 주는 페이지. 마우스나 손가락으로 급식판을 돌리고 확대할 수 있고, 반찬마다 이름표가 붙어 있다. 이름표를 누르면 알레르기 성분이 나온다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -27,10 +27,10 @@ header p{margin:4px 0 0;color:var(--mute)}
 </style>
 <header>
   <div>
-    <h1>12월 16일(수) 중식</h1>
+    <h1>12월 17일(목) 중식</h1>
     <p>끌어서 돌리고, 휠·두 손가락으로 확대해 봐. 이름표를 누르면 알레르기 성분이 나와.</p>
   </div>
-  <div class="kcal">777.7 kcal</div>
+  <div class="kcal">1070.8 kcal</div>
 </header>
 
 <style>
@@ -80,25 +80,26 @@ li .s{color:var(--acc)}
     <div id="detail"><p>급식판의 이름표나 오른쪽 메뉴를 눌러 봐.</p></div>
   </div>
   <div>
-    <h2>오늘 메뉴 8가지</h2>
+    <h2>오늘 메뉴 9가지</h2>
     <ul id="list"></ul>
   </div>
 </section>
-<p class="src">★ 매운 거·고기 반찬·초코 디저트 좋아하는 취향 기준 추천. 메뉴·알레르기·열량 출처: NEIS 교육정보 개방 포털(여양고등학교, 2026-12-16 중식). 3D 모양은 메뉴 이름을 보고 그린 그림이라 실제 담음새와 다를 수 있어.</p>
+<p class="src">★ 매운 거·고기 반찬·초코 디저트 좋아하는 취향 기준 추천. 메뉴·알레르기·열량 출처: NEIS 교육정보 개방 포털(여양고등학교, 2026-12-17 중식). 3D 모양은 메뉴 이름을 보고 그린 그림이라 실제 담음새와 다를 수 있어.</p>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
 const MENU=[
- {id:'bib',name:'나물비빔밥/볶음고추장',al:['대두','돼지고기'],fav:false,p:[-2.4,0.95,1.45]},
- {id:'soup',name:'매콤우거지된장국',al:[],fav:true,why:'매콤한 국',p:[2.4,1.35,1.45]},
- {id:'dur',name:'돈육김치두르치기',al:['대두','돼지고기'],fav:true,why:'매운 고기 반찬',p:[-3.75,0.75,-1.95]},
- {id:'kim',name:'배추김치',al:[],fav:false,p:[-1.25,0.65,-1.95]},
- {id:'man',name:'찐만두/양념간장',al:['난류','대두','밀','돼지고기','쇠고기','조개류(굴·전복·홍합 포함)'],fav:false,p:[1.25,0.85,-1.95]},
- {id:'que',name:'또띠아퀘사디아',al:['난류','우유','대두','밀','돼지고기','토마토','아황산류','닭고기','쇠고기'],fav:false,p:[3.75,0.7,-1.95]},
- {id:'ang',name:'딸기앙슈/초코앙슈',al:['난류','우유','대두','밀'],fav:true,why:'초코 디저트',p:[7.1,0.75,-1.6]},
- {id:'yuz',name:'유자차',al:[],fav:false,p:[7.1,1.75,1.7]}
+ {id:'rice',name:'친환경혼합잡곡밥',al:['대두'],fav:false,p:[-2.4,0.95,1.45]},
+ {id:'soup',name:'스위트콘크림스프',al:['우유','대두','밀','새우','아황산류','쇠고기'],fav:false,p:[2.4,1.35,1.45]},
+ {id:'pad',name:'파닭/간장소스양념',al:['난류','대두','밀','아황산류','닭고기'],fav:true,why:'고기 반찬',p:[-3.75,1.0,-1.95]},
+ {id:'spa',name:'치즈토마토스파게티',al:['난류','우유','대두','밀','돼지고기','토마토','아황산류','닭고기','쇠고기'],fav:false,p:[-1.25,0.85,-1.95]},
+ {id:'lot',name:'검은콩연근조림',al:['대두'],fav:false,p:[1.25,0.75,-1.95]},
+ {id:'kim',name:'배추김치',al:[],fav:false,note:'메뉴명에 붙은 *, ㅅ 표기는 학교 자체 표기라 의미 확인 필요',p:[3.75,0.65,-1.95]},
+ {id:'pie',name:'딸기후레쉬파이',al:['난류','우유','대두','밀'],fav:false,p:[7.1,0.75,-1.6]},
+ {id:'jjy',name:'짜요짜요',al:['우유'],fav:false,p:[7.1,0.6,1.7]},
+ {id:'eom',name:'어묵꼬지/쪽파양념장',al:['난류','대두','밀'],fav:false,p:[-7.3,0.9,-0.5]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stage=document.getElementById('stage'),cv=document.getElementById('gl'),tags=document.getElementById('tags'),list=document.getElementById('list'),detail=document.getElementById('detail');
@@ -111,7 +112,8 @@ function pick(id){
   for(const b of document.querySelectorAll('[data-id]'))b.classList.toggle('on',b.dataset.id===id);
   detail.innerHTML=`<div class="nm">${m.fav?'<span style="color:var(--acc)">★ </span>':''}${esc(m.name)}</div>`+
    (m.fav?`<p>추천 이유: ${esc(m.why)}</p>`:'')+
-   (m.al.length?`<p>알레르기 성분</p><div class="al">${m.al.map(a=>`<b>${esc(a)}</b>`).join('')}</div>`:'<p>NEIS에 표시된 알레르기 성분 없음</p>');
+   (m.al.length?`<p>알레르기 성분</p><div class="al">${m.al.map(a=>`<b>${esc(a)}</b>`).join('')}</div>`:'<p>NEIS에 표시된 알레르기 성분 없음</p>')+
+   (m.note?`<p>${esc(m.note)}</p>`:'');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)pick(b.dataset.id)});
 
@@ -124,7 +126,7 @@ R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
 R.outputEncoding=THREE.sRGBEncoding;
 const S=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(38,1,0.1,200);
-const HOME=new THREE.Vector3(2,13,15),TGT=new THREE.Vector3(1.2,0,0);
+const HOME=new THREE.Vector3(0,13,15.5),TGT=new THREE.Vector3(0,0,0);
 cam.position.copy(HOME);
 const oc=new THREE.OrbitControls(cam,cv);
 oc.target.copy(TGT);oc.enableDamping=true;oc.minDistance=7;oc.maxDistance=34;oc.maxPolarAngle=1.45;oc.enablePan=false;
@@ -143,7 +145,7 @@ const add=(g,mat,x,y,z,o={})=>{const me=new THREE.Mesh(g,mat);me.position.set(x,
 const rnd=(a,b)=>a+Math.random()*(b-a);
 
 // table
-add(new THREE.CylinderGeometry(16,16,0.4,64),M(0xc9a27a,0.85),1.2,-0.2,0,{cs:false});
+add(new THREE.CylinderGeometry(16,16,0.4,64),M(0xc9a27a,0.85),0,-0.2,0,{cs:false});
 // tray (stainless)
 const steel=M(0xc8cdd2,0.32,0.55);
 add(new THREE.BoxGeometry(10.4,0.16,7.4),steel,0,0.08,0);
@@ -154,51 +156,62 @@ wall(10.4,W,0,-0.55);
 [-2.5,0,2.5].forEach(x=>wall(W,3.0,x,-2.08));
 wall(W,4.1,0,1.53);
 
-// rice bowl compartment: bibimbap
-const rice=M(0xf4f1ea,0.9);
-add(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),rice,-2.4,0.16,1.45,{s:[2.0,0.5,1.45]});
-const nam=[0x4f7a2b,0x7a9a3a,0xe08a2c,0x6b4a2e,0xd9c99a,0x2f5d2a];
-for(let i=0;i<46;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*1.35;const x=-2.4+Math.cos(a)*r,z=1.45+Math.sin(a)*r*0.72;const h=0.16+0.5*Math.sqrt(Math.max(0,1-(r/1.5)**2));
- add(new THREE.BoxGeometry(rnd(.08,.14),.05,rnd(.35,.6)),M(nam[i%nam.length],0.8),x,h+0.03,z,{r:[0,rnd(0,3),0]});}
-add(new THREE.SphereGeometry(0.32,20,12),M(0xb5261a,0.45),-2.4,0.62,1.45,{s:[1,0.55,1]});
+// ===== FOOD START =====
+// rice compartment: multigrain rice
+add(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),M(0xede5d6,0.9),-2.4,0.16,1.45,{s:[2.0,0.55,1.45]});
+const grain=[0x5b3a4a,0x8a6a3e,0x3a2a2a,0xb08a5a];
+for(let i=0;i<80;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*1.4;const dx=Math.cos(a)*r,dz=Math.sin(a)*r*0.72;const n=Math.hypot(dx/2,dz/1.45);
+ add(new THREE.SphereGeometry(.05,6,4),M(grain[i%4],0.7),-2.4+dx,0.16+0.55*Math.sqrt(Math.max(0,1-n*n))+0.01,1.45+dz,{s:[1,.6,1.6],r:[0,rnd(0,3),0],cs:false});}
 
-// soup bowl
+// soup bowl: sweet corn cream soup
 const bowlPts=[];for(let i=0;i<=12;i++){const t=i/12;bowlPts.push(new THREE.Vector2(0.9+1.0*Math.sin(t*1.45),t*1.0));}
-const bowl=add(new THREE.LatheGeometry(bowlPts,48),new THREE.MeshStandardMaterial({color:0xc8cdd2,roughness:0.3,metalness:0.55,side:THREE.DoubleSide}),2.4,0.16,1.45);
+add(new THREE.LatheGeometry(bowlPts,48),new THREE.MeshStandardMaterial({color:0xc8cdd2,roughness:0.3,metalness:0.55,side:THREE.DoubleSide}),2.4,0.16,1.45);
 add(new THREE.CylinderGeometry(1.0,1.0,0.12,40),M(0x6e5a3e,0.8),2.4,0.22,1.45);
-add(new THREE.CylinderGeometry(1.82,1.82,0.04,48),M(0xb8662f,0.25),2.4,0.95,1.45,{cs:false});
-for(let i=0;i<22;i++){const a=rnd(0,6.28),r=rnd(0,1.5);add(new THREE.BoxGeometry(rnd(.2,.45),.03,rnd(.08,.16)),M(i%3?0x4c5a22:0x6b7a2c,0.7),2.4+Math.cos(a)*r,0.985,1.45+Math.sin(a)*r,{r:[0,rnd(0,3),0],cs:false});}
-for(let i=0;i<8;i++){const a=rnd(0,6.28),r=rnd(0,1.4);add(new THREE.CircleGeometry(rnd(.05,.09),10),M(0xe25a1c,0.3),2.4+Math.cos(a)*r,0.98,1.45+Math.sin(a)*r,{r:[-Math.PI/2,0,0],cs:false});}
+add(new THREE.CylinderGeometry(1.82,1.82,0.04,48),M(0xf1d27a,0.35),2.4,0.95,1.45,{cs:false});
+for(let i=0;i<45;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*1.6;add(new THREE.SphereGeometry(.07,8,6),M(0xffc21f,0.35),2.4+Math.cos(a)*r,0.98,1.45+Math.sin(a)*r,{s:[1,.7,1],cs:false});}
+for(let i=0;i<12;i++){const a=rnd(0,6.28),r=rnd(0,1.4);add(new THREE.BoxGeometry(.08,.02,.08),M(0x3d7a2a,0.6),2.4+Math.cos(a)*r,0.985,1.45+Math.sin(a)*r,{r:[0,rnd(0,3),0],cs:false});}
 
-// dureuchigi (pork kimchi stir-fry)
-const durC=[0xb8321e,0xc9461f,0x8f2a19,0xe0b07a,0xa63a22];
-for(let i=0;i<34;i++)add(new THREE.BoxGeometry(rnd(.35,.55),rnd(.08,.14),rnd(.22,.38)),M(durC[i%durC.length],0.55),-3.75+rnd(-.85,.85),rnd(.22,.5),-1.95+rnd(-1,1),{r:[rnd(-.4,.4),rnd(0,3),rnd(-.4,.4)]});
-for(let i=0;i<6;i++)add(new THREE.CylinderGeometry(.05,.05,.25,8),M(0x3f7a2a,0.6),-3.75+rnd(-.8,.8),.5,-1.95+rnd(-.9,.9),{r:[1.5,rnd(0,3),0]});
+// padak: soy-glazed fried chicken + shredded green onion
+const glaze=[0x8a4416,0x9c5420,0x7a3a12,0xa8621f];
+for(let i=0;i<14;i++)add(new THREE.DodecahedronGeometry(rnd(.3,.4),1),M(glaze[i%4],0.3),-3.75+rnd(-.75,.75),rnd(.4,.6),-1.95+rnd(-.95,.95),{s:[1,.75,1.1],r:[rnd(0,3),rnd(0,3),rnd(0,3)]});
+for(let i=0;i<44;i++)add(new THREE.CylinderGeometry(.025,.025,rnd(.5,.9),5),M(i%4?0x5aa63a:0xe9f0d8,0.6),-3.75+rnd(-.7,.7),rnd(.78,.95),-1.95+rnd(-.85,.85),{r:[rnd(-.2,.2),rnd(0,3.14),Math.PI/2],cs:false});
+
+// cheese tomato spaghetti
+const sauce=[0xc9461f,0xd8582a,0xb83a1c];
+for(let i=0;i<32;i++)add(new THREE.TorusGeometry(rnd(.25,.45),.04,6,24,rnd(3,6)),M(sauce[i%3],0.4),-1.25+rnd(-.6,.6),rnd(.25,.55),-1.95+rnd(-.85,.85),{r:[rnd(-1.9,-1.2),rnd(0,3),rnd(0,6)]});
+for(let i=0;i<12;i++)add(new THREE.DodecahedronGeometry(.07,0),M(0x6b2e18,0.6),-1.25+rnd(-.55,.55),.6,-1.95+rnd(-.8,.8),{cs:false});
+for(let i=0;i<28;i++)add(new THREE.BoxGeometry(rnd(.2,.35),.04,.05),M(0xf7d24a,0.45),-1.25+rnd(-.6,.6),rnd(.6,.7),-1.95+rnd(-.8,.8),{r:[0,rnd(0,3),0],cs:false});
+
+// braised lotus root + black beans
+const lotus=M(0xa0703a,0.3),hole=M(0x3a2414,0.6);
+[[0.75,-2.6],[1.7,-2.55],[0.8,-1.55],[1.7,-1.5],[1.25,-2.05]].forEach(([x,z],k)=>{const y=.24+k*.03;add(new THREE.CylinderGeometry(.42,.42,.12,24),lotus,x,y,z);
+ for(let j=0;j<6;j++){const a=j*1.047;add(new THREE.CircleGeometry(.07,10),hole,x+Math.cos(a)*.24,y+.065,z+Math.sin(a)*.24,{r:[-Math.PI/2,0,0],cs:false});}
+ add(new THREE.CircleGeometry(.06,10),hole,x,y+.065,z,{r:[-Math.PI/2,0,0],cs:false});});
+for(let i=0;i<30;i++)add(new THREE.SphereGeometry(.09,10,8),M(0x1a1416,0.2),1.25+rnd(-.9,.9),rnd(.22,.42),-1.95+rnd(-1,1),{s:[1,.8,1.25],r:[0,rnd(0,3),0]});
 
 // kimchi
-for(let i=0;i<18;i++){const red=i%3!==0;add(new THREE.BoxGeometry(rnd(.45,.75),.06,rnd(.3,.5)),M(red?0xd2401f:0xe8c27a,0.5),-1.25+rnd(-.7,.7),rnd(.2,.42),-1.95+rnd(-.9,.9),{r:[rnd(-.5,.5),rnd(0,3),rnd(-.5,.5)]});}
+for(let i=0;i<18;i++){const red=i%3!==0;add(new THREE.BoxGeometry(rnd(.45,.75),.06,rnd(.3,.5)),M(red?0xd2401f:0xe8c27a,0.5),3.75+rnd(-.7,.7),rnd(.2,.42),-1.95+rnd(-.9,.9),{r:[rnd(-.5,.5),rnd(0,3),rnd(-.5,.5)]});}
 
-// mandu + soy sauce cup
-const dough=M(0xf3eee2,0.75);
-[[0.75,-2.6],[1.7,-2.6],[0.75,-1.75],[1.7,-1.75]].forEach(([x,z])=>{add(new THREE.SphereGeometry(.42,24,16),dough,x,.28,z,{s:[1,.65,1.2]});add(new THREE.TorusGeometry(.32,.05,8,20,Math.PI),dough,x,.42,z,{r:[0,Math.PI/2,0]});});
-add(new THREE.CylinderGeometry(.38,.32,.25,24),M(0xffffff,0.4),1.25,.3,-1.0);
-add(new THREE.CylinderGeometry(.32,.32,.02,24),M(0x3b1f12,0.2),1.25,.42,-1.0,{cs:false});
-
-// quesadilla wedges
-const tort=M(0xe2b25c,0.7),chz=M(0xf6d35a,0.45);
-[[3.3,-2.5,0.2],[4.2,-2.4,1.4],[3.75,-1.4,2.6]].forEach(([x,z,ry])=>{add(new THREE.CylinderGeometry(.75,.75,.1,3),tort,x,.28,z,{r:[0,ry,0]});add(new THREE.CylinderGeometry(.7,.7,.05,3),chz,x,.36,z,{r:[0,ry,0]});add(new THREE.CylinderGeometry(.75,.75,.1,3),tort,x,.43,z,{r:[0,ry,0]});
- for(let k=0;k<5;k++)add(new THREE.SphereGeometry(.045,6,6),M(0x2d6a24,0.6),x+rnd(-.3,.3),.49,z+rnd(-.3,.3),{cs:false});});
-
-// dessert plate: strawberry & choco choux
+// dessert plate: strawberry fresh pies
 add(new THREE.CylinderGeometry(1.25,1.0,.12,40),M(0xffffff,0.35),7.1,.06,-1.6);
-const choux=(x,z,c)=>{add(new THREE.SphereGeometry(.48,24,16),M(0xd9a35c,0.8),x,.36,z,{s:[1,.8,1]});add(new THREE.SphereGeometry(.42,24,12,0,Math.PI*2,0,Math.PI/2.4),M(c,0.35),x,.42,z,{s:[1.08,.8,1.08]});};
-choux(6.65,-1.6,0xf08aa0);choux(7.55,-1.6,0x4a2716);
+const crust=M(0xd9a35c,0.75),cream=M(0xfff8ee,0.6),berry=M(0xd8213a,0.35);
+[[6.6,-1.6],[7.6,-1.6]].forEach(([x,z])=>{add(new THREE.CylinderGeometry(.5,.42,.22,28),crust,x,.23,z);add(new THREE.CylinderGeometry(.44,.44,.06,28),cream,x,.36,z,{cs:false});
+ for(let k=0;k<4;k++){const a=k*1.57+.4;add(new THREE.ConeGeometry(.12,.24,12),berry,x+Math.cos(a)*.24,.5,z+Math.sin(a)*.24);}
+ add(new THREE.ConeGeometry(.13,.27,12),berry,x,.53,z);});
 
-// yuja tea cup
-const cupPts=[new THREE.Vector2(0,0),new THREE.Vector2(.55,0),new THREE.Vector2(.62,.1),new THREE.Vector2(.72,1.4),new THREE.Vector2(.68,1.4),new THREE.Vector2(.58,.12),new THREE.Vector2(0,.12)];
-add(new THREE.LatheGeometry(cupPts,40),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.15,transparent:true,opacity:0.35,side:THREE.DoubleSide}),7.1,0,1.7,{cs:false});
-add(new THREE.CylinderGeometry(.66,.58,1.05,32),M(0xf0b429,0.25),7.1,.66,1.7,{cs:false});
-for(let i=0;i<10;i++)add(new THREE.BoxGeometry(.25,.03,.05),M(0xffd35c,0.4),7.1+rnd(-.4,.4),rnd(.3,1.1),1.7+rnd(-.4,.4),{r:[rnd(0,3),rnd(0,3),0],cs:false});
+// jjayo-jjayo squeeze yogurt pouches
+add(new THREE.CylinderGeometry(1.0,.85,.1,36),M(0xffffff,0.35),7.1,.05,1.7);
+[[0xf6a5c0,-.45],[0xffd86b,0],[0x9fd88a,.45]].forEach(([c,dx])=>{add(new THREE.BoxGeometry(.32,.12,1.2),M(c,0.4),7.1+dx,.17,1.55);add(new THREE.CylinderGeometry(.08,.08,.2,12),M(0xffffff,0.3),7.1+dx,.17,2.25,{r:[Math.PI/2,0,0]});});
+
+// fish cake skewers + green onion sauce
+add(new THREE.CylinderGeometry(1,0.85,.1,40),M(0xffffff,0.35),-7.3,.05,0,{s:[1.05,1,2.1]});
+const fish=M(0xe6b97a,0.6),stick=M(0xc49a63,0.8);
+[-7.75,-7.3,-6.85].forEach(x=>{add(new THREE.CylinderGeometry(.03,.03,3.0,6),stick,x,.32,-0.4,{r:[Math.PI/2,0,0]});
+ for(let k=0;k<6;k++)add(new THREE.BoxGeometry(.36,.42,.08),fish,x,.32,-1.5+k*.4,{r:[(k%2?.55:-.55),0,0]});});
+add(new THREE.CylinderGeometry(.42,.34,.2,24),M(0xffffff,0.4),-7.3,.2,1.55);
+add(new THREE.CylinderGeometry(.36,.36,.02,24),M(0x3b1f12,0.2),-7.3,.29,1.55,{cs:false});
+for(let i=0;i<10;i++)add(new THREE.BoxGeometry(.06,.02,.06),M(0x5aa63a,0.5),-7.3+rnd(-.25,.25),.305,1.55+rnd(-.25,.25),{cs:false});
+// ===== FOOD END =====
 
 // labels
 const pts=MENU.map(m=>new THREE.Vector3(...m.p));
