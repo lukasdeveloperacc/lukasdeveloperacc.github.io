@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오늘의 영단어 · lukasdeveloperacc</title>
+<meta name="description" content="하루 5개 영단어를 뒤집기 카드로 외우고, 같은 목록을 카카오톡으로 받아 복습한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15171b);--ink:light-dark(#1b1d21,#f1efe9);--mute:light-dark(#5d6168,#a8acb3);--acc:#e8452c;--card:light-dark(#fff,#1f2228);--line:light-dark(#e4e1da,#2c3038);--back:light-dark(#fff4f1,#2a1f1d)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 20px;border-bottom:1px solid var(--line)}
+.home{font-size:14px;color:var(--mute);text-decoration:none}
+.home:hover{color:var(--acc)}
+header h1{font-size:clamp(36px,9vw,56px);margin-top:14px}
+header .date{margin:8px 0 0;color:var(--acc);font-weight:700}
+main{padding:28px 0 20px}
+.stage{perspective:1200px}
+.flip{display:block;width:100%;aspect-ratio:4/3;max-height:62vh;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1)}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:24px;border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;box-shadow:0 14px 30px rgb(0 0 0/.08)}
+.front{background:var(--card)}
+.back{background:var(--back);transform:rotateY(180deg)}
+.word{font-family:Jua,sans-serif;font-size:clamp(40px,11vw,72px);line-height:1;overflow-wrap:anywhere}
+.pos{font-size:14px;color:var(--mute)}
+.mean{font-family:Jua,sans-serif;font-size:clamp(28px,7vw,40px);line-height:1.15;color:var(--acc)}
+.ex{margin:0;max-width:34ch;font-size:16px}
+.ex small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.hint{position:absolute;bottom:14px;left:0;right:0;font-size:13px;color:var(--mute)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}
+.nav button{font:700 15px "Noto Sans KR",sans-serif;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;min-width:96px}
+.nav button:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}
+.nav button:disabled{opacity:.4;cursor:default}
+.count{font-family:Jua,sans-serif;font-size:24px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.cur{background:var(--acc)}
+.kakao{margin-top:36px;padding-top:24px;border-top:1px solid var(--line)}
+.kakao h2{font-size:22px}
+.kakao p{margin:6px 0 14px;color:var(--mute);font-size:15px}
+.chat{background:#b2c7da;border-radius:18px;padding:18px 16px;display:flex;justify-content:flex-end}
+.bubble{background:#fee500;color:#191919;border-radius:14px 4px 14px 14px;padding:12px 14px;font-size:14px;line-height:1.6;white-space:pre-line;max-width:85%}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px;margin-top:36px}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="home" href="../">← 작품 모음으로</a>
+    <h1>오늘의 영단어</h1>
+    <p class="date" id="date"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stage">
+    <button class="flip" id="flip" type="button" aria-live="polite">
+      <div class="face front"><span class="pos" id="pos"></span><span class="word" id="word"></span><span class="hint">눌러서 뜻 보기</span></div>
+      <div class="face back"><span class="mean" id="mean"></span><p class="ex" id="ex"></p><span class="hint">다시 누르면 단어로</span></div>
+    </button>
+  </div>
+  <div class="nav">
+    <button type="button" id="prev">◀ 이전</button>
+    <span class="count" id="count"></span>
+    <button type="button" id="next">다음 ▶</button>
+  </div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+
+  <section class="kakao">
+    <h2>이 단어들은 카카오톡으로도 받았어요</h2>
+    <p>PlayMCP의 카카오톡 「나에게 보내기」로 같은 목록을 나와의 채팅에 보내 두고, 쉬는 시간에 다시 봐요.</p>
+    <div class="chat"><div class="bubble" id="bubble"></div></div>
+  </section>
+</main>
+
+<footer><div class="wrap">© lukasdeveloperacc · GitHub Pages · PlayMCP 카카오톡 연동</div></footer>
+
+<script>
+// 내일은 DATE와 WORDS만 바꾸면 된다.
+const DATE='2026-12-17';
+const WORDS=[
+ {word:'resilient',pos:'형용사',mean:'회복력 있는',ex:'She stayed resilient after losing the game.',ko:'그녀는 경기에 진 뒤에도 금방 다시 일어섰다.'},
+ {word:'diligent',pos:'형용사',mean:'부지런한, 성실한',ex:'A diligent student reviews every day.',ko:'성실한 학생은 매일 복습한다.'},
+ {word:'obstacle',pos:'명사',mean:'장애물',ex:'Fear is the biggest obstacle to learning.',ko:'두려움은 배움의 가장 큰 장애물이다.'},
+ {word:'consistent',pos:'형용사',mean:'꾸준한, 일관된',ex:'Consistent practice beats cramming.',ko:'꾸준한 연습이 벼락치기보다 낫다.'},
+ {word:'reflect',pos:'동사',mean:'되돌아보다',ex:'Take a minute to reflect on today.',ko:'잠깐 오늘 하루를 되돌아봐.'}
+];
+
+const $=id=>document.getElementById(id);
+let i=0;
+const [y,m,d]=DATE.split('-').map(Number);
+$('date').textContent=`${y}년 ${m}월 ${d}일 · 단어 ${WORDS.length}개`;
+$('dots').innerHTML=WORDS.map(()=>'<i></i>').join('');
+$('bubble').textContent=`[오늘의 영단어 ${m}/${d}]\n`+WORDS.map((w,k)=>`${k+1}. ${w.word} - ${w.mean}`).join('\n')+`\n카드로 다시 보기: lukasdeveloperacc.github.io/word/`;
+
+function show(){
+  const w=WORDS[i];
+  $('flip').classList.remove('on');
+  $('word').textContent=w.word;
+  $('pos').textContent=w.pos;
+  $('mean').textContent=w.mean;
+  $('ex').innerHTML='';
+  $('ex').append(w.ex);
+  const s=document.createElement('small');s.textContent=w.ko;$('ex').append(s);
+  $('flip').setAttribute('aria-label',`${w.word}, 눌러서 뜻 보기`);
+  $('count').textContent=`${i+1} / ${WORDS.length}`;
+  $('prev').disabled=i===0;
+  $('next').disabled=i===WORDS.length-1;
+  [...$('dots').children].forEach((el,k)=>el.classList.toggle('cur',k===i));
+}
+function go(n){if(n>=0&&n<WORDS.length){i=n;show();}}
+$('flip').addEventListener('click',()=>{
+  const on=$('flip').classList.toggle('on');
+  const w=WORDS[i];
+  $('flip').setAttribute('aria-label',on?`${w.mean}. ${w.ex}`:`${w.word}, 눌러서 뜻 보기`);
+});
+$('prev').addEventListener('click',()=>go(i-1));
+$('next').addEventListener('click',()=>go(i+1));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')go(i-1);
+  if(e.key==='ArrowRight')go(i+1);
+});
+// 휴대폰에서 좌우로 밀어 넘기기
+let sx=null;
+$('flip').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('flip').addEventListener('touchend',e=>{
+  if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;
+  if(Math.abs(dx)>50){e.preventDefault();go(dx<0?i+1:i-1);}
+});
+show();
+</script>
+</body>
+</html>
