@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여양고 D-day · 12월 학사일정</title>
+<meta name="description" content="여양고등학교 2026년 12월 학사일정에서 다가오는 시험·행사까지 며칠 남았는지 D-day로 보여 주는 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15171b);--ink:light-dark(#1b1d21,#f1efe9);--mute:light-dark(#5d6168,#a8acb3);--acc:#e8452c;--card:light-dark(#fff,#1f2228);--line:light-dark(#e4e1da,#2c3038);--soft:light-dark(#fde6e1,#3a2420);--softink:light-dark(#9a2a17,#ffb4a4)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
+h1,h2,.num{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+.back{display:inline-block;margin:20px 0 8px;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none}
+.back:hover{color:var(--acc)}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:8px 0 0;color:var(--mute)}
+#today{font-weight:700;color:var(--ink)}
+
+.hero{margin:28px 0 8px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 26px;display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:center}
+.hero .num{font-size:clamp(64px,14vw,128px);color:var(--acc);letter-spacing:-.02em}
+.hero .lab{font-size:14px;font-weight:700;color:var(--acc)}
+.hero .nm{font-family:Jua,sans-serif;font-size:clamp(26px,4.5vw,38px);line-height:1.1;margin:4px 0}
+.hero .dt{color:var(--mute)}
+@media(max-width:560px){.hero{grid-template-columns:1fr}}
+
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:32px 0 12px}
+.sec h2{font-size:26px}
+.sec span{color:var(--mute);font-size:14px}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:92px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.ev .d{font-family:Jua,sans-serif;font-size:28px;line-height:1;text-align:center;color:var(--acc)}
+.ev .n{font-weight:700;font-size:17px}
+.ev .w{color:var(--mute);font-size:14px}
+.ev b{font-weight:400;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--softink);white-space:nowrap}
+.ev b.exam{background:var(--acc);color:#fff}
+.ev b.hol{background:light-dark(#e6eefb,#1f2a3a);color:light-dark(#1f4f99,#a9c6f5)}
+.ev.now{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.past .ev{opacity:.55}
+.past .ev .d{color:var(--mute)}
+.note{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:var(--soft);color:var(--softink);font-size:14px}
+.src{margin:36px 0 40px;font-size:13px;color:var(--mute)}
+@media(max-width:480px){.ev{grid-template-columns:74px 1fr}.ev b{grid-column:2;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="../">← 작품 목록</a>
+<header>
+  <h1>여양고 12월 D-day</h1>
+  <p>오늘은 <span id="today"></span> · 다가오는 시험·행사까지 며칠 남았는지 세어 봤어.</p>
+</header>
+
+<section class="hero" id="hero" aria-live="polite"></section>
+<p class="note" id="examNote" hidden></p>
+
+<div class="sec"><h2>다가오는 일정</h2><span id="upCount"></span></div>
+<ol id="up"></ol>
+
+<div class="past">
+<div class="sec"><h2>지난 일정</h2><span id="pastCount"></span></div>
+<ol id="past"></ol>
+</div>
+
+<p class="src">출처: NEIS 교육정보 개방 포털 학사일정(여양고등학교, 2026년 12월, 2026-12-17 조회). 매주 토요휴업일은 뺐어. D-day는 페이지를 연 날(한국 시간) 기준으로 자동 계산돼. 일정은 학교 사정으로 바뀔 수 있으니 학교 공지도 같이 확인해 줘.</p>
+</div>
+
+<script>
+// NEIS 학사일정 원본에서 연속된 같은 행사를 묶은 것. start/end: YYYY-MM-DD
+const EVENTS=[
+ {name:'2차 시험',start:'2026-12-08',end:'2026-12-10',kind:'exam'},
+ {name:'학교 자율과정',start:'2026-12-16',end:'2026-12-22',kind:'event'},
+ {name:'성탄절',start:'2026-12-25',end:'2026-12-25',kind:'hol'},
+ {name:'진로역량강화캠프',start:'2026-12-28',end:'2026-12-28',kind:'event'},
+ {name:'춘당제',start:'2026-12-29',end:'2026-12-29',kind:'event'},
+ {name:'졸업사정회',start:'2026-12-30',end:'2026-12-30',kind:'event'},
+ {name:'진급사정회',start:'2026-12-30',end:'2026-12-30',kind:'event'}
+];
+const KIND={exam:['시험','exam'],event:['행사',''],hol:['공휴일','hol']};
+const WD='일월화수목금토';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// 한국 시간 기준 오늘 날짜 (UTC 자정 기준 일수로 계산)
+const seoul=new Date(Date.now()+9*3600e3);
+const today=Date.UTC(seoul.getUTCFullYear(),seoul.getUTCMonth(),seoul.getUTCDate());
+const day=s=>{const[y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+const fmt=t=>{const d=new Date(t);return `${d.getUTCMonth()+1}/${d.getUTCDate()}(${WD[d.getUTCDay()]})`};
+const range=e=>e.start===e.end?fmt(day(e.start)):`${fmt(day(e.start))} ~ ${fmt(day(e.end))}`;
+document.getElementById('today').textContent=`${new Date(today).getUTCFullYear()}년 ${fmt(today)}`;
+
+const ev=EVENTS.map(e=>{const s=day(e.start),en=day(e.end),left=Math.round((s-today)/864e5);
+ return {...e,s,en,left,now:s<=today&&today<=en,done:en<today,toEnd:Math.round((en-today)/864e5)}});
+const up=ev.filter(e=>!e.done).sort((a,b)=>a.s-b.s),past=ev.filter(e=>e.done).sort((a,b)=>b.s-a.s);
+
+const badge=e=>e.now?'진행중':e.left===0?'D-DAY':`D-${e.left}`;
+const sub=e=>e.now?(e.toEnd>0?`진행 중 · ${e.toEnd}일 뒤 끝나`:'오늘이 마지막 날'):e.left===1?'내일이야':`${e.left}일 남음`;
+const row=(e,isPast)=>`<li class="ev${e.now?' now':''}"><div class="d">${isPast?'끝':badge(e)}</div>
+ <div><div class="n">${esc(e.name)}</div><div class="w">${range(e)}${isPast?'':' · '+sub(e)}</div></div>
+ <b class="${KIND[e.kind][1]}">${KIND[e.kind][0]}</b></li>`;
+document.getElementById('up').innerHTML=up.length?up.map(e=>row(e,false)).join(''):'<li class="ev"><div class="d">—</div><div class="n">12월에 남은 일정이 없어</div></li>';
+document.getElementById('past').innerHTML=past.map(e=>row(e,true)).join('');
+document.getElementById('upCount').textContent=`${up.length}개`;
+document.getElementById('pastCount').textContent=`${past.length}개`;
+
+// 맨 위: 아직 시작 안 한 가장 가까운 일정 (진행 중인 것은 목록에서 표시)
+const next=up.find(e=>!e.now)||up[0];
+const hero=document.getElementById('hero');
+if(next){hero.innerHTML=`<div class="num">${badge(next)}</div><div><div class="lab">다음 ${KIND[next.kind][0]}</div><div class="nm">${esc(next.name)}</div><div class="dt">${range(next)} · ${sub(next)}</div></div>`;}
+else{hero.innerHTML=`<div class="num">끝!</div><div><div class="nm">12월 일정이 모두 지났어</div><div class="dt">다음 달 일정이 올라오면 새로 만들어야 해.</div></div>`;}
+
+const exams=up.filter(e=>e.kind==='exam');
+if(!exams.length){const n=document.getElementById('examNote');n.hidden=false;n.textContent='12월에 남은 시험은 없어. 2차 시험은 12/8~12/10에 끝났어.';}
+</script>
+</body>
+</html>
