@@ -3,127 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>lukasdeveloperacc · 작품 모음</title>
-<meta name="description" content="lukasdeveloperacc가 만든 작품 모음. 카드를 누르면 각 작품으로 들어간다.">
+<title>12월 18일 중식 3D 급식판</title>
+<meta name="claude:search" content="여양고등학교 2026년 12월 18일 금요일 중식 메뉴를 3D 스테인리스 급식판 위에 올려 보여주는 페이지. 마우스나 손가락으로 급식판을 돌리고 확대할 수 있고, 반찬마다 이름표가 붙어 있다. 학교 급식 식판 모형, 3D 식단표.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15171b);--ink:light-dark(#1b1d21,#f1efe9);--mute:light-dark(#5d6168,#a8acb3);--acc:#e8452c;--card:light-dark(#fff,#1f2228);--line:light-dark(#e4e1da,#2c3038);--thumb:light-dark(#f3efe7,#23262c)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eef0,#111619);--ink:light-dark(#14201f,#eef3f2);--sub:light-dark(#4b5a5a,#a9b7b6);--acc:#e2552b;--card:light-dark(#ffffff,#1b2326);--line:light-dark(#cfd8da,#2b3639)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif}
-h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
-a{color:inherit}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{padding:56px 0 28px;border-bottom:1px solid var(--line)}
-header .hi{font-size:15px;color:var(--acc);font-weight:700;margin:0 0 10px}
-header h1{font-size:clamp(40px,8vw,72px)}
-header p{margin:14px 0 0;color:var(--mute);max-width:52ch}
-.bar{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0 14px}
-.bar h2{font-size:26px}
-.bar span{color:var(--mute);font-size:14px}
-.grid{list-style:none;margin:0;padding:0 0 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
-.card{display:flex;flex-direction:column;height:100%;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgb(0 0 0/.12);border-color:var(--acc)}
-.thumb{aspect-ratio:16/10;background:var(--thumb);display:grid;place-items:center;border-bottom:1px solid var(--line)}
-.thumb svg{width:82%;height:auto}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.body h3{font-family:Jua,sans-serif;font-weight:400;font-size:26px;line-height:1.1;margin:0}
-.body p{margin:0;color:var(--mute);font-size:15px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
-.tags b{font-weight:400;font-size:13px;padding:2px 10px;border-radius:999px;background:light-dark(#fde6e1,#3a2420);color:light-dark(#9a2a17,#ffb4a4)}
-.go{font-size:14px;font-weight:700;color:var(--acc)}
-footer{border-top:1px solid var(--line);padding:20px 0 40px;color:var(--mute);font-size:13px}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:4px 0 0;color:var(--sub)}
+.kcal{font-family:Jua,sans-serif;font-size:22px}
+.kcal b{color:var(--acc);font-weight:400;font-size:30px}
+</style>
 <header>
-  <div class="wrap">
-    <p class="hi">lukasdeveloperacc</p>
-    <h1>내가 만든 것들</h1>
-    <p>직접 만든 작품을 모아 두는 곳이야. 카드를 누르면 그 작품으로 들어가.</p>
+  <div>
+    <h1>오늘 중식, 이렇게 나와</h1>
+    <p>2026년 12월 18일 (금) · 여양고 · 드래그로 돌리고, 휠·핀치로 확대</p>
   </div>
+  <div class="kcal"><b>940.3</b> kcal</div>
 </header>
 
-<main class="wrap">
-  <div class="bar"><h2>작품</h2><span id="count"></span></div>
-  <ul class="grid" id="works"></ul>
+<style>
+.stage{max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:980px){.stage{grid-template-columns:minmax(0,1fr) 300px}}
+#view{position:relative;height:min(68vh,620px);min-height:380px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,light-dark(#ffffff,#24302f),light-dark(#cfd9d6,#0d1214));touch-action:none}
+#view canvas{display:block}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-family:Jua,sans-serif;font-size:20px}
+.tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:3}
+.tools button{font:15px Jua,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lbl{pointer-events:none;transform:translateY(-6px);text-align:center}
+.lbl span{display:inline-block;font:16px/1.2 Jua,"Noto Sans KR",sans-serif;padding:5px 10px 4px;border-radius:12px;background:rgba(255,255,255,.94);color:#14201f;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
+.lbl i{display:block;margin:0 auto;width:2px;height:18px;background:rgba(255,255,255,.9)}
+.lbl em{display:block;font-style:normal;font-size:12px;margin-top:2px}
+.lbl.like span{background:#e2552b;color:#fff}
+.lbl.nope em{color:#8a5a00}
+</style>
+<style>
+aside{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+aside h2{font-size:22px;margin-bottom:10px}
+aside ol{list-style:none;margin:0;padding:0}
+aside li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+aside li small{color:var(--sub);font-size:13px;text-align:end}
+aside .tag{font:13px Jua,sans-serif;color:var(--acc);margin-left:6px}
+aside .note{margin:12px 0 0;font-size:13px;color:var(--sub)}
+</style>
+<main class="stage">
+  <div id="view">
+    <div id="load">급식판 준비 중…</div>
+    <div class="tools">
+      <button id="spin" aria-pressed="true">자동 회전</button>
+      <button id="reset">처음 각도</button>
+    </div>
+  </div>
+  <aside>
+    <h2>중식 메뉴</h2>
+    <ol id="menu"></ol>
+    <p class="note">괄호 숫자는 알레르기 유발 식품 번호 (나이스 급식 정보 기준). 반찬 모양은 메뉴 이름을 보고 만든 예시라 실제 배식과 다를 수 있어.</p>
+  </aside>
 </main>
+<div style="height:28px"></div>
 
-<footer><div class="wrap">© lukasdeveloperacc · GitHub Pages</div></footer>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script>
-// 새 작품을 추가하려면 이 배열에 항목 하나를 더 넣으면 된다.
-const WORKS=[
- {
-  title:'식단 브리핑',
-  desc:'여양고 오늘 중식을 3D 급식판에 올려 보여 줘. 돌리고 확대하고, 반찬 이름표를 누르면 알레르기 성분이 나와.',
-  href:'lunch/',
-  tags:['Three.js','NEIS API','매일 갱신'],
-  thumb:`<svg viewBox="0 0 320 200" aria-hidden="true">
-   <rect x="20" y="22" width="280" height="160" rx="18" fill="#c8cdd2"/>
-   <rect x="30" y="32" width="260" height="140" rx="12" fill="#b4bac0"/>
-   <g fill="#d3d8dc"><rect x="36" y="38" width="58" height="56" rx="8"/><rect x="100" y="38" width="58" height="56" rx="8"/><rect x="164" y="38" width="58" height="56" rx="8"/><rect x="228" y="38" width="56" height="56" rx="8"/><rect x="36" y="100" width="122" height="66" rx="8"/><rect x="164" y="100" width="120" height="66" rx="8"/></g>
-   <ellipse cx="97" cy="133" rx="46" ry="24" fill="#f1ece2"/>
-   <g fill="#7a5a4a"><circle cx="82" cy="128" r="2.4"/><circle cx="100" cy="138" r="2.4"/><circle cx="112" cy="126" r="2.4"/><circle cx="90" cy="142" r="2.4"/></g>
-   <ellipse cx="224" cy="133" rx="46" ry="25" fill="#e8b766"/><ellipse cx="224" cy="133" rx="40" ry="20" fill="#d9a04a"/>
-   <g fill="#8e3a1e"><rect x="46" y="50" width="16" height="10" rx="3"/><rect x="64" y="62" width="18" height="10" rx="3"/><rect x="52" y="74" width="16" height="10" rx="3"/></g>
-   <g fill="#e6b85a"><circle cx="118" cy="56" r="6"/><circle cx="136" cy="70" r="6"/><circle cx="120" cy="80" r="6"/></g>
-   <g fill="#f2c64a"><rect x="174" y="50" width="20" height="14" rx="3"/><rect x="196" y="68" width="20" height="14" rx="3"/></g>
-   <g fill="#d2401f"><rect x="238" y="52" width="20" height="9" rx="3" transform="rotate(-12 248 56)"/><rect x="252" y="68" width="20" height="9" rx="3" transform="rotate(14 262 72)"/><rect x="236" y="76" width="18" height="8" rx="3"/></g>
-  </svg>`
- },
- {
-  title:'여양고 D-day',
-  desc:'이번 달 학사일정에서 다가오는 시험·행사까지 며칠 남았는지 D-day로 세어 줘. 지난 일정도 한눈에 볼 수 있어.',
-  href:'dday/',
-  tags:['NEIS API','학사일정','D-day'],
-  thumb:`<svg viewBox="0 0 320 200" aria-hidden="true">
-   <rect x="70" y="26" width="180" height="152" rx="18" fill="#ffffff" stroke="#e4e1da" stroke-width="2"/>
-   <path d="M70 44a18 18 0 0 1 18-18h144a18 18 0 0 1 18 18v20H70z" fill="#e8452c"/>
-   <rect x="110" y="16" width="10" height="26" rx="5" fill="#1b1d21"/><rect x="200" y="16" width="10" height="26" rx="5" fill="#1b1d21"/>
-   <text x="160" y="56" text-anchor="middle" font-family="Jua,sans-serif" font-size="18" fill="#fff">12월</text>
-   <text x="160" y="140" text-anchor="middle" font-family="Jua,sans-serif" font-size="56" fill="#e8452c">D-day</text>
-   <g fill="#e4e1da"><rect x="92" y="152" width="22" height="10" rx="3"/><rect x="122" y="152" width="22" height="10" rx="3"/><rect x="152" y="152" width="22" height="10" rx="3"/><rect x="182" y="152" width="22" height="10" rx="3"/><rect x="212" y="152" width="16" height="10" rx="3"/></g>
-  </svg>`
- },
- {
-  title:'오늘의 영단어',
-  desc:'하루 5개 영단어를 뒤집기 카드로 외워. 같은 단어 목록은 PlayMCP로 내 카톡에도 보내 두고 쉬는 시간에 복습해.',
-  href:'word/',
-  tags:['PlayMCP','카카오톡','플래시카드'],
-  thumb:`<svg viewBox="0 0 320 200" aria-hidden="true">
-   <rect x="92" y="40" width="170" height="120" rx="16" fill="#fff4f1" stroke="#e4e1da" stroke-width="2" transform="rotate(8 177 100)"/>
-   <rect x="62" y="34" width="170" height="124" rx="16" fill="#ffffff" stroke="#e4e1da" stroke-width="2"/>
-   <text x="147" y="96" text-anchor="middle" font-family="Jua,sans-serif" font-size="34" fill="#1b1d21">resilient</text>
-   <text x="147" y="128" text-anchor="middle" font-family="Jua,sans-serif" font-size="16" fill="#e8452c">회복력 있는</text>
-   <rect x="214" y="118" width="74" height="44" rx="12" fill="#fee500"/>
-   <path d="M232 160l-6 12 16-10z" fill="#fee500"/>
-   <text x="251" y="146" text-anchor="middle" font-family="Jua,sans-serif" font-size="16" fill="#191919">TALK</text>
-  </svg>`
- },
- {
-  title:'🔥 집중 타이머',
-  desc:'과목 골라 25분 집중, 오늘 과목별 공부 시간이 쌓여. 오늘 기록은 PlayMCP로 내 카톡에 받아 봐.',
-  href:'focus/',
-  tags:['뽀모도로','시험 기간','PlayMCP'],
-  thumb:`<svg viewBox="0 0 320 200" aria-hidden="true">
-   <rect x="40" y="18" width="240" height="164" rx="22" fill="#111214"/>
-   <circle cx="160" cy="96" r="58" fill="none" stroke="#2a2d33" stroke-width="10"/>
-   <path d="M160 38a58 58 0 1 1 -55.2 40" fill="none" stroke="#ff8a3d" stroke-width="10" stroke-linecap="round"/>
-   <text x="160" y="110" text-anchor="middle" font-family="Jua,sans-serif" font-size="40" fill="#e9e7e2">25:00</text>
-   <g font-family="Jua,sans-serif" font-size="12" text-anchor="middle"><rect x="62" y="160" width="44" height="16" rx="8" fill="#2a2d33"/><text x="84" y="172" fill="#8d9199">국어</text><rect x="114" y="160" width="44" height="16" rx="8" fill="#ff8a3d"/><text x="136" y="172" fill="#1a1208">수학</text><rect x="166" y="160" width="44" height="16" rx="8" fill="#2a2d33"/><text x="188" y="172" fill="#8d9199">영어</text><rect x="218" y="160" width="44" height="16" rx="8" fill="#2a2d33"/><text x="240" y="172" fill="#8d9199">과학</text></g>
-  </svg>`
- }
+{
+const MENU=[
+  {k:'rice',n:'친환경혼합잡곡밥',a:'5'},
+  {k:'soup',n:'한방닭곰탕',a:'5.15'},
+  {k:'pasta',n:'미트볼푸실리야채볶음',a:'1.2.5.6.10.12.13.15.16',t:'nope'},
+  {k:'radish',n:'무생채',a:''},
+  {k:'bulgogi',n:'돼지불고기',a:'5.6.10.13.16'},
+  {k:'jeon',n:'두부계란전 · 쪽파간장',a:'1.5',t:'like'},
+  {k:'tteok',n:'네모떡꼬지',a:'5.6.13',t:'like'},
+  {k:'kimchi',n:'배추김치',a:''},
+  {k:'cake',n:'아이스티라미슈 컵케익',a:'1.2.5.6'}
 ];
+const TAG={like:'튀김·전 최애',nope:'푸실리 = 면류'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.getElementById('works').innerHTML=WORKS.map(w=>`<li><a class="card" href="${esc(w.href)}">
- <div class="thumb">${w.thumb||''}</div>
- <div class="body"><h3>${esc(w.title)}</h3><p>${esc(w.desc)}</p>
- <div class="tags">${(w.tags||[]).map(t=>`<b>${esc(t)}</b>`).join('')}</div>
- <span class="go">보러 가기 →</span></div></a></li>`).join('');
-document.getElementById('count').textContent=`${WORKS.length}개`;
+document.getElementById('menu').innerHTML=MENU.map(m=>`<li><span>${esc(m.n)}${m.t?`<span class="tag">${TAG[m.t]}</span>`:''}</span><small>${m.a?'('+esc(m.a)+')':''}</small></li>`).join('');
+
+const view=document.getElementById('view');
+if(!window.THREE||!THREE.OrbitControls||!THREE.CSS2DRenderer){document.getElementById('load').textContent='3D 라이브러리를 못 불러왔어. 새로고침해줘.';}
+else start();
+
+function start(){
+document.getElementById('load').remove();
+let seed=11;const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+R()*(b-a);
+
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,0.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+view.prepend(renderer.domElement);
+const lr=new THREE.CSS2DRenderer();
+Object.assign(lr.domElement.style,{position:'absolute',top:'0',left:'0',pointerEvents:'none'});
+view.appendChild(lr.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a98,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.85);
+sun.position.set(-18,40,22);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-34,right:34,top:28,bottom:-28,near:1,far:100});sun.shadow.bias=-0.0006;
+scene.add(sun);
+const fill=new THREE.DirectionalLight(0xfff1dd,0.35);fill.position.set(25,18,-20);scene.add(fill);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o));
+const mesh=(g,m,p)=>{const x=new THREE.Mesh(g,m);x.castShadow=x.receiveShadow=true;if(p)x.position.set(...p);return x};
+
+// table
+const table=mesh(new THREE.CircleGeometry(60,64),M(0xc9a77c,{roughness:.85}));
+table.rotation.x=-Math.PI/2;table.position.y=-0.01;table.castShadow=false;scene.add(table);
+
+// tray (stainless)
+const steel=M(0xc4ccd0,{metalness:.55,roughness:.32});
+const tray=new THREE.Group();scene.add(tray);
+const box=(w,h,d,x,y,z)=>tray.add(mesh(new THREE.BoxGeometry(w,h,d),steel,[x,y,z]));
+const FL=0.6,WH=2.4,T=0.5;
+box(35,FL,25,0,FL/2,0);
+box(35,WH,T,0,FL+WH/2-0.3,-12.5+T/2);box(35,WH,T,0,FL+WH/2-0.3,12.5-T/2);
+box(T,WH,25,-17.5+T/2,FL+WH/2-0.3,0);box(T,WH,25,17.5-T/2,FL+WH/2-0.3,0);
+box(34,WH-.4,0.4,0,FL+(WH-.4)/2-.3,-3.4);
+[-8.5,0,8.5].forEach(x=>box(0.4,WH-.4,8.8,x,FL+(WH-.4)/2-.3,-7.9));
+[-5.7,5.7].forEach(x=>box(0.4,WH-.4,15.4,x,FL+(WH-.4)/2-.3,4.6));
+
+const labels=[];
+function label(group,y,item){
+  const d=document.createElement('div');d.className='lbl '+(item.t||'');
+  d.innerHTML=`<span>${esc(item.n)}${item.t?`<em>${TAG[item.t]}</em>`:''}</span><i></i>`;
+  const o=new THREE.CSS2DObject(d);o.position.set(0,y,0);group.add(o);labels.push(o);
+}
+// scatter pieces in a mound
+function pile(g,n,w,d,peak,make,base=FL){
+  for(let i=0;i<n;i++){
+    const x=(R()-.5)*w,z=(R()-.5)*d;
+    const f=Math.max(0,1-((2*x/w)**2+(2*z/d)**2));
+    const m=make(i);m.position.set(x,base+0.15+f*peak*rr(.55,1),z);
+    m.rotation.set(rr(-.5,.5),rr(0,6.3),rr(-.5,.5));g.add(m);
+  }
+}
+const at=(x,z)=>{const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);return g};
+const pick=a=>a[Math.floor(R()*a.length)];
+
+// 1 rice
+{const g=at(-11.6,4.6);
+ const geo=new THREE.SphereGeometry(1,48,24,0,Math.PI*2,0,Math.PI/2);
+ const p=geo.attributes.position;
+ for(let i=0;i<p.count;i++){const s=1+ (Math.sin(p.getX(i)*9)*Math.cos(p.getZ(i)*11))*.03;p.setXYZ(i,p.getX(i)*s,p.getY(i)*s,p.getZ(i)*s)}
+ geo.computeVertexNormals();
+ const m=mesh(geo,M(0xe6dccb,{roughness:.9}));m.scale.set(4.7,2.6,6.6);m.position.y=FL;g.add(m);
+ const gg=new THREE.SphereGeometry(.16,6,4);gg.scale(1,0.7,1.9);
+ const cols=[0xf3ede0,0xf3ede0,0x3b2633,0x6e4a3a,0xb59a6a];
+ for(let i=0;i<420;i++){const th=rr(0,6.28),ph=Math.acos(rr(0.05,1));
+  const x=Math.sin(ph)*Math.cos(th),y=Math.cos(ph),z=Math.sin(ph)*Math.sin(th);
+  const q=mesh(gg,M(pick(cols),{roughness:.7}),[x*4.7,FL+y*2.6+.02,z*6.6]);q.castShadow=false;q.rotation.set(rr(0,3),rr(0,3),0);g.add(q)}
+ label(g,4.6,MENU[0]);}
+
+// 2 soup bowl (outside tray)
+{const g=at(25,5);
+ const pts=[[0,0],[2.6,0],[3.1,.3],[3.4,.6],[4.6,2.2],[5.3,4.2],[5.4,4.4],[5.1,4.4],[4.4,2.5],[3.2,1],[0,1]].map(([x,y])=>new THREE.Vector2(x,y));
+ g.add(mesh(new THREE.LatheGeometry(pts,64),M(0xc9d0d4,{metalness:.55,roughness:.3,side:THREE.DoubleSide})));
+ const broth=mesh(new THREE.CircleGeometry(4.85,48),M(0xe9dcc0,{roughness:.25}));broth.rotation.x=-Math.PI/2;broth.position.y=3.5;g.add(broth);
+ for(let i=0;i<9;i++){const a=rr(0,6.28),r=rr(0,3.4);const c=mesh(new THREE.BoxGeometry(rr(1,1.6),.6,rr(.8,1.2)),M(0xeedcbf,{roughness:.8}),[Math.cos(a)*r,3.55,Math.sin(a)*r]);c.rotation.y=rr(0,3);g.add(c)}
+ for(let i=0;i<3;i++){const a=rr(0,6.28),r=rr(1,3.4);g.add(mesh(new THREE.SphereGeometry(.42,12,10),M(0x8e2a1c,{roughness:.5}),[Math.cos(a)*r,3.65,Math.sin(a)*r]))}
+ for(let i=0;i<26;i++){const a=rr(0,6.28),r=rr(0,4.2);const s=mesh(new THREE.CylinderGeometry(.18,.18,.12,10),M(pick([0x4f9b3a,0x7cbd52])),[Math.cos(a)*r,3.56,Math.sin(a)*r]);g.add(s)}
+ for(let i=0;i<8;i++){const a=rr(0,6.28),r=rr(0,4);g.add(mesh(new THREE.CircleGeometry(rr(.2,.4),12),M(0xf6e7b0,{roughness:.1,transparent:true,opacity:.7}),[Math.cos(a)*r,3.52,Math.sin(a)*r])).rotation&&0}
+ g.children.slice(-8).forEach(c=>c.rotation.x=-Math.PI/2);
+ label(g,6,MENU[1]);}
+
+// 3 meatball fusilli
+{const g=at(0,4.6);
+ const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push(new THREE.Vector3(Math.cos(t*14)*.28,t*1.4-.7,Math.sin(t*14)*.28))}
+ const fg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.13,6);
+ const pm=[M(0xe7a94b,{roughness:.5}),M(0xd88a3a,{roughness:.5})];
+ pile(g,60,9.2,12.5,2.4,()=>mesh(fg,pick(pm)));
+ pile(g,9,8,11,2.8,()=>mesh(new THREE.SphereGeometry(.62,16,12),M(0x6e3a22,{roughness:.75})));
+ pile(g,24,9,12,2.4,()=>mesh(new THREE.BoxGeometry(.7,.15,.35),M(pick([0xd8322a,0x3c8a34,0xf0c12c]),{roughness:.4})));
+ label(g,5.2,MENU[2]);}
+
+// 4 radish salad (top row 2)
+{const g=at(-4.25,-7.9);
+ pile(g,140,6.5,6.8,1.6,()=>mesh(new THREE.BoxGeometry(.16,.16,rr(1.2,2)),M(pick([0xe8653b,0xef7b4c,0xf29a6a,0xf4e2d2]),{roughness:.55})));
+ label(g,4.4,MENU[3]);}
+
+// 5 bulgogi
+{const g=at(11.6,4.6);
+ pile(g,34,9,12.5,2.2,()=>{const m=mesh(new THREE.BoxGeometry(rr(1.6,2.4),.2,rr(1,1.5)),M(pick([0x6a3520,0x7b4126,0x5a2c1a]),{roughness:.35}));return m});
+ pile(g,20,8,11,2.4,()=>mesh(new THREE.TorusGeometry(.7,.08,6,16,Math.PI),M(0xefe2c4,{roughness:.3,transparent:true,opacity:.9})));
+ pile(g,26,8,11,2.6,()=>mesh(new THREE.CylinderGeometry(.14,.14,.6,8),M(0x4c9a37)));
+ pile(g,40,8,11,2.6,()=>mesh(new THREE.SphereGeometry(.07,5,4),M(0xf3e6c8)));
+ label(g,5,MENU[4]);}
+
+// 6 tofu egg jeon
+{const g=at(4.25,-7.9);
+ const jg=new THREE.CylinderGeometry(1,1,1,24);
+ for(let i=0;i<5;i++){const m=mesh(jg,M(pick([0xebb94a,0xe6ad3e]),{roughness:.45}));
+  m.scale.set(1.5,.5,1.1);m.position.set(rr(-1.6,1.6),FL+.4+i*.32,rr(-1.6,1.4));m.rotation.set(rr(-.15,.15),rr(0,3),rr(-.15,.15));g.add(m);
+  for(let k=0;k<6;k++)g.add(mesh(new THREE.BoxGeometry(.25,.05,.12),M(pick([0x3d8a30,0xd8322a])),[m.position.x+rr(-1,1),m.position.y+.27,m.position.z+rr(-.7,.7)]))}
+ const cup=mesh(new THREE.CylinderGeometry(1,.8,.8,24),M(0xffffff,{roughness:.3}),[2.6,FL+.4,2.5]);g.add(cup);
+ const sauce=mesh(new THREE.CircleGeometry(.85,24),M(0x3a1d0e,{roughness:.1}),[2.6,FL+.75,2.5]);sauce.rotation.x=-Math.PI/2;g.add(sauce);
+ label(g,4.6,MENU[5]);}
+
+// 7 tteok skewers
+{const g=at(12.75,-7.9);
+ for(let s=0;s<3;s++){const k=new THREE.Group();k.position.set(-.2,FL+.7+s*.35,(s-1)*2.2);k.rotation.y=.25+s*.08;
+  k.add(mesh(new THREE.CylinderGeometry(.07,.07,8.6,6),M(0xd9b98a),[0,0,0])).rotation;k.children[0].rotation.z=Math.PI/2;
+  for(let i=0;i<5;i++){k.add(mesh(new THREE.BoxGeometry(1.15,.9,.9),M(pick([0xb8421f,0xa8381a]),{roughness:.25}),[(i-2)*1.3,0,0]));
+   for(let j=0;j<4;j++)k.add(mesh(new THREE.SphereGeometry(.06,5,4),M(0xf5ead0),[(i-2)*1.3+rr(-.4,.4),.47,rr(-.35,.35)]))}
+  g.add(k)}
+ label(g,4.4,MENU[6]);}
+
+// 8 kimchi
+{const g=at(-12.75,-7.9);
+ pile(g,26,6.5,6.6,1.8,()=>{const m=mesh(new THREE.BoxGeometry(rr(1.2,1.9),.18,rr(.8,1.2)),M(pick([0xc8331d,0xd4492a,0xb92c18,0xe3c58c]),{roughness:.4}));return m});
+ label(g,4.4,MENU[7]);}
+
+// 9 tiramisu cupcake (outside tray)
+{const g=at(24,-8);
+ const liner=mesh(new THREE.CylinderGeometry(2,1.5,2.2,24,1,true),M(0xffffff,{roughness:.6,side:THREE.DoubleSide}),[0,1.1,0]);g.add(liner);
+ g.add(mesh(new THREE.CylinderGeometry(1.95,1.5,2,24),M(0xb98b5a,{roughness:.8}),[0,1,0]));
+ const cr=mesh(new THREE.SphereGeometry(2.05,32,16,0,Math.PI*2,0,Math.PI/2),M(0xf4e8d2,{roughness:.7}),[0,2.1,0]);cr.scale.y=.65;g.add(cr);
+ const co=mesh(new THREE.SphereGeometry(2.07,32,16,0,Math.PI*2,0,Math.PI/3.2),M(0x5a3622,{roughness:1}),[0,2.1,0]);co.scale.y=.66;g.add(co);
+ label(g,5,MENU[8]);}
+
+// spoon & chopsticks
+{const g=at(0,15.5);const st=M(0xc7cfd3,{metalness:.6,roughness:.25});
+ const h=mesh(new THREE.BoxGeometry(14,.18,.55),st,[-3,.1,0]);g.add(h);
+ const b=mesh(new THREE.SphereGeometry(1,20,12),st,[5.2,.25,0]);b.scale.set(1.9,.28,1.25);g.add(b);
+ [1.1,1.6].forEach(z=>g.add(mesh(new THREE.BoxGeometry(19,.18,.22),st,[0,.1,z])));}
+
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ctl.target.set(3,1.5,0);ctl.enableDamping=true;ctl.minDistance=18;ctl.maxDistance=95;ctl.maxPolarAngle=Math.PI/2.08;
+ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;ctl.autoRotateSpeed=.8;
+const home=()=>{cam.position.set(3,40,46);ctl.target.set(3,1.5,0);ctl.update()};home();
+const sb=document.getElementById('spin');sb.setAttribute('aria-pressed',ctl.autoRotate);
+sb.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;sb.setAttribute('aria-pressed',ctl.autoRotate)};
+document.getElementById('reset').onclick=home;
+renderer.domElement.addEventListener('pointerdown',()=>{if(ctl.autoRotate){ctl.autoRotate=false;sb.setAttribute('aria-pressed','false')}});
+
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;
+ const far=w<560?1.35:1;cam.zoom=1/far;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(view);size();
+(function loop(){requestAnimationFrame(loop);ctl.update();renderer.render(scene,cam);lr.render(scene,cam)})();
+}
+}
 </script>
 </body>
 </html>
