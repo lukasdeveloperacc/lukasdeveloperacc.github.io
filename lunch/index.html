@@ -3,240 +3,319 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>오늘 중식 3D 급식판</title>
-<meta name="claude:search" content="여양고등학교 2026년 12월 18일 중식 메뉴를 3D 스테인리스 급식판 위에 올려 보여 주는 페이지. 마우스나 손가락으로 급식판을 돌리고 확대할 수 있고, 반찬마다 이름표가 붙어 있다. 이름표를 누르면 알레르기 성분이 나온다.">
+<title>12월 21일 중식 3D 급식판</title>
+<meta name="claude:search" content="여양고 2026년 12월 21일 중식 메뉴를 3D 스테인리스 급식판 위에 올려 보여주는 페이지. 마우스나 손가락으로 급식판을 돌리고 확대할 수 있고, 반찬마다 이름표가 붙어 있다. 학교 급식 식판 모형, 3D 식단표.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#15171b);--ink:light-dark(#1b1d21,#f1efe9);--mute:light-dark(#5d6168,#a8acb3);--acc:#e8452c;--card:light-dark(#fff,#1f2228);--line:light-dark(#e4e1da,#2c3038)}
+:root{color-scheme:light dark;--bg:light-dark(#e9eef0,#111619);--ink:light-dark(#14201f,#eef3f2);--sub:light-dark(#4b5a5a,#a9b7b6);--acc:#e2552b;--card:light-dark(#ffffff,#1b2326);--line:light-dark(#cfd8da,#2b3639)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.05;margin:0}
-button{font:inherit;cursor:pointer}
-button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h1,h2{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;margin:0;line-height:1.1}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(32px,6vw,48px)}
-header p{margin:4px 0 0;color:var(--mute)}
-.kcal{font-family:Jua,sans-serif;font-size:22px;color:var(--acc)}
-.back{display:inline-block;margin-bottom:8px;color:var(--mute);font-size:14px;font-weight:700;text-decoration:none}
-.back:hover{color:var(--acc)}
-.back:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{max-width:1240px;margin:0 auto;padding:20px 16px 8px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px}
+header h1{font-size:clamp(30px,5vw,46px)}
+header p{margin:4px 0 0;color:var(--sub)}
+.kcal{font-family:Jua,sans-serif;font-size:22px}
+.kcal b{color:var(--acc);font-weight:400;font-size:30px}
 </style>
 <header>
   <div>
-    <a class="back" href="../">← 작품 목록</a>
-    <h1>12월 18일(금) 중식</h1>
-    <p>끌어서 돌리고, 휠·두 손가락으로 확대해 봐. 이름표를 누르면 알레르기 성분이 나와.</p>
+    <h1>12월 21일 중식, 이렇게 나와</h1>
+    <p>2026년 12월 21일 (월) · 여양고 · 드래그로 돌리고, 휠·핀치로 확대</p>
   </div>
-  <div class="kcal">940.3 kcal</div>
+  <div class="kcal"><b>1061.0</b> kcal</div>
 </header>
 
 <style>
-.stage{position:relative;height:min(72vh,640px);max-width:1240px;margin:0 auto;border-block:1px solid var(--line);background:radial-gradient(ellipse at 50% 40%,light-dark(#fff,#262a31),var(--bg) 75%);touch-action:none;overflow:hidden}
-#gl{display:block;width:100%;height:100%}
-#tags{position:absolute;inset:0;pointer-events:none}
-.tag{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;color:inherit}
-.tag span{background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:4px 11px;font-size:14px;font-weight:700;white-space:nowrap;box-shadow:0 3px 10px rgb(0 0 0/.18)}
-.tag.fav span{border-color:var(--acc)}
-.tag.fav span::before{content:"★ ";color:var(--acc)}
-.tag.on span{background:var(--acc);color:#fff;border-color:var(--acc)}
-.tag.on.fav span::before{color:#fff}
-.tag i{width:2px;height:22px;background:var(--ink);opacity:.7}
-.tag.fav i{background:var(--acc);opacity:1}
-.ctl{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
-.ctl button{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
-#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+.stage{max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:980px){.stage{grid-template-columns:minmax(0,1fr) 300px}}
+#view{position:relative;height:min(68vh,620px);min-height:380px;border-radius:18px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,light-dark(#ffffff,#24302f),light-dark(#cfd9d6,#0d1214));touch-action:none}
+#view canvas{display:block}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--sub);font-family:Jua,sans-serif;font-size:20px}
+.tools{position:absolute;right:12px;bottom:12px;display:flex;gap:8px;z-index:3}
+.tools button{font:15px Jua,sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tools button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.lbl{pointer-events:none;transform:translateY(-6px);text-align:center}
+.lbl span{display:inline-block;font:16px/1.2 Jua,"Noto Sans KR",sans-serif;padding:5px 10px 4px;border-radius:12px;background:rgba(255,255,255,.94);color:#14201f;box-shadow:0 2px 8px rgba(0,0,0,.18);white-space:nowrap}
+.lbl i{display:block;margin:0 auto;width:2px;height:18px;background:rgba(255,255,255,.9)}
+.lbl em{display:block;font-style:normal;font-size:12px;margin-top:2px}
+.lbl.like span{background:#e2552b;color:#fff}
+.lbl.nope em{color:#8a5a00}
 </style>
-<div class="stage" id="stage">
-  <div id="load">급식판 꺼내는 중…</div>
-  <canvas id="gl"></canvas>
-  <div id="tags"></div>
-  <div class="ctl">
-    <button id="tg" aria-pressed="true">이름표 숨기기</button>
-    <button id="rs">처음 시점</button>
-  </div>
-</div>
-
 <style>
-.info{max-width:1240px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
-@media(max-width:760px){.info{grid-template-columns:minmax(0,1fr)}}
-.info h2{font-size:24px;margin-bottom:10px}
-#detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:150px}
-#detail .nm{font-family:Jua,sans-serif;font-size:30px;line-height:1.1}
-#detail .al{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-#detail .al b{font-weight:400;font-size:14px;padding:3px 10px;border-radius:999px;background:light-dark(#fde6e1,#3a2420);color:light-dark(#9a2a17,#ffb4a4)}
-#detail p{margin:8px 0 0;color:var(--mute)}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
-li button{width:100%;min-height:44px;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 12px}
-li button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
-li .s{color:var(--acc)}
-.src{max-width:1240px;margin:0 auto;padding:0 16px 32px;font-size:13px;color:var(--mute)}
+aside{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line)}
+aside h2{font-size:22px;margin-bottom:10px}
+aside ol{list-style:none;margin:0;padding:0}
+aside li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+aside li small{color:var(--sub);font-size:13px;text-align:end}
+aside .tag{font:13px Jua,sans-serif;color:var(--acc);margin-left:6px}
+aside .note{margin:12px 0 0;font-size:13px;color:var(--sub)}
 </style>
-<section class="info">
-  <div>
-    <h2>고른 반찬</h2>
-    <div id="detail"><p>급식판의 이름표나 오른쪽 메뉴를 눌러 봐.</p></div>
+<main class="stage">
+  <div id="view">
+    <div id="load">급식판 준비 중…</div>
+    <div class="tools">
+      <button id="spin" aria-pressed="true">자동 회전</button>
+      <button id="reset">처음 각도</button>
+    </div>
   </div>
-  <div>
-    <h2>오늘 메뉴 9가지</h2>
-    <ul id="list"></ul>
-  </div>
-</section>
-<p class="src">★ 매운 거·고기 반찬·초코 디저트 좋아하는 취향 기준 추천. 메뉴·알레르기·열량 출처: NEIS 교육정보 개방 포털(여양고등학교, 2026-12-18 중식). 3D 모양은 메뉴 이름을 보고 그린 그림이라 실제 담음새와 다를 수 있어.</p>
+  <aside>
+    <h2>중식 메뉴</h2>
+    <ol id="menu"></ol>
+    <p class="note">괄호 숫자는 알레르기 유발 식품 번호 (나이스 급식 정보 기준). 반찬 모양은 메뉴 이름을 보고 만든 예시라 실제 배식과 다를 수 있어.</p>
+  </aside>
+</main>
+<div style="height:28px"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/renderers/CSS2DRenderer.js"></script>
 <script>
 {
-const MENU=[
- {id:'rice',name:'친환경혼합잡곡밥',al:['대두'],fav:false,p:[-2.4,0.95,1.45]},
- {id:'soup',name:'한방닭곰탕',al:['대두','닭고기'],fav:false,p:[2.4,1.35,1.45]},
- {id:'bul',name:'돼지불고기',al:['대두','밀','돼지고기','아황산류','쇠고기'],fav:true,why:'고기 반찬',note:'원래 메뉴명은 "돼지불고기(기사)"이고, (기사) 표기는 학교 자체 표기라 의미 확인 필요',p:[-3.75,0.95,-1.95]},
- {id:'mtb',name:'미트볼푸실리야채볶음',al:['난류','우유','대두','밀','돼지고기','토마토','아황산류','닭고기','쇠고기'],fav:true,why:'고기 반찬(미트볼)',p:[-1.25,1.45,-1.95]},
- {id:'jeon',name:'두부계란전/쪽파간장',al:['난류','대두'],fav:false,note:'메뉴명에 붙은 *, ㅅ 표기는 학교 자체 표기라 의미 확인 필요',p:[1.25,0.75,-1.95]},
- {id:'kim',name:'배추김치',al:[],fav:false,note:'메뉴명에 붙은 *, ㅅ 표기는 학교 자체 표기라 의미 확인 필요',p:[3.75,0.65,-1.95]},
- {id:'cup',name:'아이스티라미슈 컵케익',al:['난류','우유','대두','밀'],fav:false,p:[7.1,1.4,-1.6]},
- {id:'mu',name:'무생채',al:[],fav:false,p:[7.1,0.6,1.7]},
- {id:'tok',name:'네모떡꼬지',al:['대두','밀','아황산류'],fav:false,note:'메뉴명에 붙은 *, ㅅ 표기는 학교 자체 표기라 의미 확인 필요',p:[-7.3,0.85,-0.1]}
-];
+// filled by scripts/build_tray.py — each item: n name, a allergy, k kind, v variant, s slot, t like|nope, tt tag text
+const MENU=[{"n": "양념장", "a": "5.6.9.13", "k": "generic", "v": "", "t": "", "tt": "", "s": "top2"}, {"n": "친환경혼합잡곡밥", "a": "5", "k": "rice", "v": "mixed", "t": "", "tt": "", "s": "bot0"}, {"n": "마라부대찌개", "a": "1.2.5.6.9.10.12.13.15.16.18", "k": "soup", "v": "red", "t": "nope", "tt": "라면사리 주의", "s": "bowl"}, {"n": "메추리알어묵볶음", "a": "1.5.6", "k": "braise", "v": "egg", "t": "", "tt": "", "s": "bot1"}, {"n": "소떡갈떡", "a": "5.6.13", "k": "skewer", "v": "glazed", "t": "like", "tt": "튀김꼬치 최애", "s": "top3"}, {"n": "굴소스간장닭윙조림", "a": "5.6.13.15.18", "k": "meat", "v": "chicken", "t": "", "tt": "", "s": "bot2"}, {"n": "청귤 수비드 연어구이 · 대파채", "a": "", "k": "fish", "v": "fruit", "t": "", "tt": "", "s": "top1"}, {"n": "배추김치", "a": "", "k": "kimchi", "v": "", "t": "", "tt": "", "s": "top0"}, {"n": "우리쌀 츄잉도넛", "a": "1.2.5.6", "k": "dessert", "v": "cookie", "t": "like", "tt": "튀긴 도넛", "s": "side"}, {"n": "요구르트-저당", "a": "2", "k": "dessert", "v": "yogurt", "t": "", "tt": "", "s": "ex0"}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const stage=document.getElementById('stage'),cv=document.getElementById('gl'),tags=document.getElementById('tags'),list=document.getElementById('list'),detail=document.getElementById('detail');
-list.innerHTML=MENU.map(m=>`<li><button data-id="${m.id}">${m.fav?'<span class="s">★ </span>':''}${esc(m.name)}</button></li>`).join('');
-tags.innerHTML=MENU.map(m=>`<button class="tag${m.fav?' fav':''}" data-id="${m.id}"><span>${esc(m.name.split('/')[0])}</span><i></i></button>`).join('');
-const tagEls=[...tags.children];
-let sel=null;
-function pick(id){
-  sel=id;const m=MENU.find(x=>x.id===id);
-  for(const b of document.querySelectorAll('[data-id]'))b.classList.toggle('on',b.dataset.id===id);
-  detail.innerHTML=`<div class="nm">${m.fav?'<span style="color:var(--acc)">★ </span>':''}${esc(m.name)}</div>`+
-   (m.fav?`<p>추천 이유: ${esc(m.why)}</p>`:'')+
-   (m.al.length?`<p>알레르기 성분</p><div class="al">${m.al.map(a=>`<b>${esc(a)}</b>`).join('')}</div>`:'<p>NEIS에 표시된 알레르기 성분 없음</p>')+
-   (m.note?`<p>${esc(m.note)}</p>`:'');
-}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)pick(b.dataset.id)});
+document.getElementById('menu').innerHTML=MENU.map(m=>`<li><span>${esc(m.n)}${m.tt?`<span class="tag">${esc(m.tt)}</span>`:''}</span><small>${m.a?'('+esc(m.a)+')':''}</small></li>`).join('');
 
-if(!window.THREE){document.getElementById('load').textContent='3D를 불러오지 못했어. 새로고침해 봐.';}
-else{
+const view=document.getElementById('view');
+if(!window.THREE||!THREE.OrbitControls||!THREE.CSS2DRenderer){document.getElementById('load').textContent='3D 라이브러리를 못 불러왔어. 새로고침해줘.';}
+else start();
+
+function start(){
 document.getElementById('load').remove();
-const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
-R.setPixelRatio(Math.min(devicePixelRatio,2));
-R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
-R.outputEncoding=THREE.sRGBEncoding;
-const S=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(38,1,0.1,200);
-const HOME=new THREE.Vector3(0,13,15.5),TGT=new THREE.Vector3(0,0,0);
-cam.position.copy(HOME);
-const oc=new THREE.OrbitControls(cam,cv);
-oc.target.copy(TGT);oc.enableDamping=true;oc.minDistance=7;oc.maxDistance=34;oc.maxPolarAngle=1.45;oc.enablePan=false;
-oc.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;oc.autoRotateSpeed=0.6;
-oc.addEventListener('start',()=>oc.autoRotate=false);
+let seed=11;const R=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const rr=(a,b)=>a+R()*(b-a);
+const pick=a=>a[Math.floor(R()*a.length)];
 
-S.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,0.75));
-const sun=new THREE.DirectionalLight(0xfff4e6,1.0);
-sun.position.set(-6,14,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
-Object.assign(sun.shadow.camera,{left:-12,right:12,top:10,bottom:-10});
-S.add(sun);
-const fill=new THREE.DirectionalLight(0xdbe8ff,0.35);fill.position.set(8,6,-6);S.add(fill);
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,0.1,500);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+view.prepend(renderer.domElement);
+const lr=new THREE.CSS2DRenderer();
+Object.assign(lr.domElement.style,{position:'absolute',top:'0',left:'0',pointerEvents:'none'});
+view.appendChild(lr.domElement);
 
-const M=(c,r=0.7,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
-const add=(g,mat,x,y,z,o={})=>{const me=new THREE.Mesh(g,mat);me.position.set(x,y,z);if(o.r)me.rotation.set(...o.r);if(o.s)me.scale.set(...o.s);me.castShadow=o.cs!==false;me.receiveShadow=true;S.add(me);return me};
-const rnd=(a,b)=>a+Math.random()*(b-a);
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a9a98,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.85);
+sun.position.set(-18,40,22);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-38,right:38,top:28,bottom:-28,near:1,far:100});sun.shadow.bias=-0.0006;
+scene.add(sun);
+const fill=new THREE.DirectionalLight(0xfff1dd,0.35);fill.position.set(25,18,-20);scene.add(fill);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:0},o));
+const mesh=(g,m,p)=>{const x=new THREE.Mesh(g,m);x.castShadow=x.receiveShadow=true;if(p)x.position.set(...p);return x};
+const steel=M(0xc4ccd0,{metalness:.55,roughness:.32});
 
 // table
-add(new THREE.CylinderGeometry(16,16,0.4,64),M(0xc9a27a,0.85),0,-0.2,0,{cs:false});
-// tray (stainless)
-const steel=M(0xc8cdd2,0.32,0.55);
-add(new THREE.BoxGeometry(10.4,0.16,7.4),steel,0,0.08,0);
-const W=0.16,H=0.55;
-const wall=(w,d,x,z)=>add(new THREE.BoxGeometry(w,H,d),steel,x,H/2,z);
-wall(10.4,W,0,-3.62);wall(10.4,W,0,3.62);wall(W,7.4,-5.12,0);wall(W,7.4,5.12,0);
-wall(10.4,W,0,-0.55);
-[-2.5,0,2.5].forEach(x=>wall(W,3.0,x,-2.08));
-wall(W,4.1,0,1.53);
+const table=mesh(new THREE.CircleGeometry(60,64),M(0xc9a77c,{roughness:.85}));
+table.rotation.x=-Math.PI/2;table.position.y=-0.01;table.castShadow=false;scene.add(table);
 
-// ===== FOOD START =====
-// rice compartment: multigrain rice
-add(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI/2),M(0xede5d6,0.9),-2.4,0.16,1.45,{s:[2.0,0.55,1.45]});
-const grain=[0x5b3a4a,0x8a6a3e,0x3a2a2a,0xb08a5a];
-for(let i=0;i<80;i++){const a=rnd(0,6.28),r=Math.sqrt(Math.random())*1.4;const dx=Math.cos(a)*r,dz=Math.sin(a)*r*0.72;const n=Math.hypot(dx/2,dz/1.45);
- add(new THREE.SphereGeometry(.05,6,4),M(grain[i%4],0.7),-2.4+dx,0.16+0.55*Math.sqrt(Math.max(0,1-n*n))+0.01,1.45+dz,{s:[1,.6,1.6],r:[0,rnd(0,3),0],cs:false});}
+// tray: 4 small compartments on top, 3 large on the bottom
+const tray=new THREE.Group();scene.add(tray);
+const box=(w,h,d,x,y,z)=>tray.add(mesh(new THREE.BoxGeometry(w,h,d),steel,[x,y,z]));
+const FL=0.6,WH=2.4,T=0.5;
+box(35,FL,25,0,FL/2,0);
+box(35,WH,T,0,FL+WH/2-0.3,-12.5+T/2);box(35,WH,T,0,FL+WH/2-0.3,12.5-T/2);
+box(T,WH,25,-17.5+T/2,FL+WH/2-0.3,0);box(T,WH,25,17.5-T/2,FL+WH/2-0.3,0);
+box(34,WH-.4,0.4,0,FL+(WH-.4)/2-.3,-3.4);
+[-8.5,0,8.5].forEach(x=>box(0.4,WH-.4,8.8,x,FL+(WH-.4)/2-.3,-7.9));
+[-5.7,5.7].forEach(x=>box(0.4,WH-.4,15.4,x,FL+(WH-.4)/2-.3,4.6));
 
-// soup bowl: herbal chicken gomtang
-const bowlPts=[];for(let i=0;i<=12;i++){const t=i/12;bowlPts.push(new THREE.Vector2(0.9+1.0*Math.sin(t*1.45),t*1.0));}
-add(new THREE.LatheGeometry(bowlPts,48),new THREE.MeshStandardMaterial({color:0xc8cdd2,roughness:0.3,metalness:0.55,side:THREE.DoubleSide}),2.4,0.16,1.45);
-add(new THREE.CylinderGeometry(1.0,1.0,0.12,40),M(0x6e5a3e,0.8),2.4,0.22,1.45);
-add(new THREE.CylinderGeometry(1.82,1.82,0.04,48),M(0xcfb27e,0.3),2.4,0.95,1.45,{cs:false});
-for(let i=0;i<14;i++){const a=rnd(0,6.28),r=rnd(0,1.3);add(new THREE.BoxGeometry(rnd(.25,.45),.08,rnd(.1,.16)),M(i%3?0xf1e6d0:0xe2cfa8,0.7),2.4+Math.cos(a)*r,0.99,1.45+Math.sin(a)*r,{r:[0,rnd(0,3),0],cs:false});}
-for(let i=0;i<5;i++){const a=rnd(0,6.28),r=rnd(.3,1.3);add(new THREE.SphereGeometry(.12,10,8),M(0x8a2a1e,0.4),2.4+Math.cos(a)*r,1.0,1.45+Math.sin(a)*r,{s:[1,.8,1.35],r:[0,rnd(0,3),0],cs:false});}
-for(let i=0;i<22;i++){const a=rnd(0,6.28),r=rnd(0,1.5);add(new THREE.CylinderGeometry(.06,.06,.03,10,1,true),M(0x5aa63a,0.5),2.4+Math.cos(a)*r,0.985,1.45+Math.sin(a)*r,{cs:false});}
+// slot: [x, z, width, depth, floor height]
+const SLOTS={
+  top0:[-12.75,-7.9,6.5,6.6,FL],top1:[-4.25,-7.9,6.5,6.8,FL],top2:[4.25,-7.9,6.6,6.8,FL],top3:[12.75,-7.9,6.6,6.8,FL],
+  bot0:[-11.6,4.6,9.4,13,FL],bot1:[0,4.6,9.2,12.5,FL],bot2:[11.6,4.6,9,12.5,FL],
+  bowl:[25,5,0,0,0],side:[24,-8,0,0,0],
+  ex0:[-26,-6,6,6,.45],ex1:[-26,6,6,6,.45],ex2:[-26,-17,6,6,.45]
+};
 
-// pork bulgogi (main meat, leftmost side slot)
-const pork=[0x7a2e18,0x8e3a1e,0x6a2614,0x9a4424];
-for(let i=0;i<18;i++)add(new THREE.BoxGeometry(rnd(.55,.85),.07,rnd(.3,.45)),M(pork[i%4],0.4),-3.75+rnd(-.7,.7),rnd(.25,.6),-1.95+rnd(-.9,.9),{r:[rnd(-.5,.5),rnd(0,3),rnd(-.5,.5)]});
-for(let i=0;i<14;i++)add(new THREE.BoxGeometry(rnd(.4,.6),.04,.07),M(0xf0e4c0,0.5),-3.75+rnd(-.65,.65),rnd(.55,.68),-1.95+rnd(-.85,.85),{r:[0,rnd(0,3),0],cs:false});
-for(let i=0;i<24;i++)add(new THREE.CylinderGeometry(.025,.025,rnd(.4,.7),5),M(0x5aa63a,0.6),-3.75+rnd(-.7,.7),rnd(.66,.75),-1.95+rnd(-.85,.85),{r:[rnd(-.2,.2),rnd(0,3.14),Math.PI/2],cs:false});
+const at=(x,z)=>{const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);return g};
+function label(g,y,item){
+  const d=document.createElement('div');d.className='lbl '+(item.t||'');
+  d.innerHTML=`<span>${esc(item.n)}${item.tt?`<em>${esc(item.tt)}</em>`:''}</span><i></i>`;
+  const o=new THREE.CSS2DObject(d);o.position.set(0,y,0);g.add(o);
+}
+function pile(g,n,w,d,peak,make,base){
+  for(let i=0;i<n;i++){
+    const x=(R()-.5)*w,z=(R()-.5)*d;
+    const f=Math.max(0,1-((2*x/w)**2+(2*z/d)**2));
+    const m=make(i);m.position.set(x,base+0.15+f*peak*rr(.55,1),z);
+    m.rotation.set(rr(-.5,.5),rr(0,6.3),rr(-.5,.5));g.add(m);
+  }
+}
+const area=(w,d)=>w*d/45; // piece-count multiplier: 1 ≈ small top compartment
 
-// meatball fusilli vegetable stir-fry
-const pasta=M(0xe6b85a,0.5);
-for(let i=0;i<22;i++)add(new THREE.TorusGeometry(.12,.05,6,14,rnd(4,6.2)),pasta,-1.25+rnd(-.75,.75),rnd(.25,.5),-1.95+rnd(-.9,.9),{s:[1,1,2.2],r:[rnd(0,3),rnd(0,3),rnd(0,3)]});
-for(let i=0;i<9;i++)add(new THREE.SphereGeometry(.2,14,10),M(i%2?0x6e3a1e:0x7c4422,0.45),-1.25+rnd(-.65,.65),rnd(.42,.6),-1.95+rnd(-.85,.85));
-for(let i=0;i<16;i++)add(new THREE.SphereGeometry(.06,6,4),M(0xc9461f,0.3),-1.25+rnd(-.7,.7),rnd(.5,.62),-1.95+rnd(-.85,.85),{s:[1.6,.4,1.6],cs:false});
-const veg=[0x3f8f2e,0xe8792a,0xf2d24a];
-for(let i=0;i<15;i++)add(new THREE.BoxGeometry(.18,.05,.12),M(veg[i%3],0.5),-1.25+rnd(-.7,.7),rnd(.5,.66),-1.95+rnd(-.85,.85),{r:[0,rnd(0,3),0],cs:false});
+// ---- dish builders: (group, w, d, floor, variant) -> label height ----
+const B={
+rice(g,w,d,f,v){
+  const geo=new THREE.SphereGeometry(1,48,24,0,Math.PI*2,0,Math.PI/2);const p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){const s=1+Math.sin(p.getX(i)*9)*Math.cos(p.getZ(i)*11)*.03;p.setXYZ(i,p.getX(i)*s,p.getY(i)*s,p.getZ(i)*s)}
+  geo.computeVertexNormals();
+  const rx=w*.5,rz=d*.5,ry=Math.min(2.6,w*.28);
+  const base={white:0xf1ece2,brown:0xc9a77a,yellow:0xe8c860,black:0x4a3242}[v]||0xe6dccb;
+  const m=mesh(geo,M(base,{roughness:.9}));m.scale.set(rx,ry,rz);m.position.y=f;g.add(m);
+  const gg=new THREE.SphereGeometry(.16,6,4);gg.scale(1,.7,1.9);
+  const cols=v==='white'?[0xffffff,0xf3ede0]:v==='yellow'?[0xf0d070,0xe8b840,0xffffff]:[0xf3ede0,0xf3ede0,0x3b2633,0x6e4a3a,0xb59a6a];
+  for(let i=0;i<Math.round(420*w*d/122);i++){const th=rr(0,6.28),ph=Math.acos(rr(.05,1));
+    const q=mesh(gg,M(pick(cols),{roughness:.7}),[Math.sin(ph)*Math.cos(th)*rx,f+Math.cos(ph)*ry+.02,Math.sin(ph)*Math.sin(th)*rz]);q.castShadow=false;q.rotation.set(rr(0,3),rr(0,3),0);g.add(q)}
+  return ry+2;
+},
+soup(g,w,d,f,v){
+  const pts=[[0,0],[2.6,0],[3.1,.3],[3.4,.6],[4.6,2.2],[5.3,4.2],[5.4,4.4],[5.1,4.4],[4.4,2.5],[3.2,1],[0,1]].map(([x,y])=>new THREE.Vector2(x,y));
+  g.add(mesh(new THREE.LatheGeometry(pts,64),M(0xc9d0d4,{metalness:.55,roughness:.3,side:THREE.DoubleSide})));
+  const bc={pale:0xe9dcc0,clear:0xe7dcae,red:0xc0391f,doenjang:0x9a6a35,seaweed:0x5a4a2a,egg:0xf0d98a,brown:0x8a5a33}[v]||0xe9dcc0;
+  const broth=mesh(new THREE.CircleGeometry(4.85,48),M(bc,{roughness:.2}));broth.rotation.x=-Math.PI/2;broth.position.y=3.5;g.add(broth);
+  const chunk=v==='red'?[0xd9cbb4,0x7a3a22,0xf0e6cf]:v==='seaweed'?[0x2f3b1c,0x26331a,0x7a4a2f]:v==='doenjang'?[0xf2ead8,0x5a7a3a,0xc9a36a]:[0xeedcbf,0xe9d4b0,0xf3e8d0];
+  for(let i=0;i<9;i++){const a=rr(0,6.28),r=rr(0,3.4);const c=mesh(new THREE.BoxGeometry(rr(1,1.6),.55,rr(.8,1.2)),M(pick(chunk),{roughness:.7}),[Math.cos(a)*r,3.55,Math.sin(a)*r]);c.rotation.y=rr(0,3);g.add(c)}
+  for(let i=0;i<24;i++){const a=rr(0,6.28),r=rr(0,4.2);g.add(mesh(new THREE.CylinderGeometry(.18,.18,.12,10),M(pick([0x4f9b3a,0x7cbd52])),[Math.cos(a)*r,3.56,Math.sin(a)*r]))}
+  for(let i=0;i<8;i++){const a=rr(0,6.28),r=rr(0,4);const o=mesh(new THREE.CircleGeometry(rr(.2,.4),12),M(0xf6e7b0,{roughness:.1,transparent:true,opacity:.6}),[Math.cos(a)*r,3.52,Math.sin(a)*r]);o.rotation.x=-Math.PI/2;g.add(o)}
+  return 6;
+},
+kimchi(g,w,d,f,v){
+  const cols=v==='kkakdugi'?null:[0xc8331d,0xd4492a,0xb92c18,0xe3c58c];
+  if(v==='kkakdugi')pile(g,Math.round(22*area(w,d)),w*.95,d*.95,1.6,()=>mesh(new THREE.BoxGeometry(.9,.9,.9),M(pick([0xd4492a,0xe0623a,0xc8401f]),{roughness:.4})),f);
+  else pile(g,Math.round(26*area(w,d)),w,d,1.8,()=>mesh(new THREE.BoxGeometry(rr(1.2,1.9),.18,rr(.8,1.2)),M(pick(cols),{roughness:.4})),f);
+  return 4.4;
+},
+namul(g,w,d,f,v){
+  const cols={red:[0xe8653b,0xef7b4c,0xf29a6a,0xf4e2d2],green:[0x3f7d2c,0x4f9238,0x2f6a22,0x5ea844],white:[0xf4ecd6,0xeee2c2,0xf8f2e2],brown:[0x7a5a35,0x8a6a45,0x5a4025]}[v]||[0x3f7d2c,0x4f9238,0x2f6a22];
+  pile(g,Math.round(140*area(w,d)),w,d,1.6,()=>mesh(new THREE.BoxGeometry(.16,.16,rr(1.2,2)),M(pick(cols),{roughness:.55})),f);
+  if(v==='green'||v==='white')pile(g,Math.round(30*area(w,d)),w,d,1.7,()=>mesh(new THREE.SphereGeometry(.06,5,4),M(0xf5ead0)),f);
+  return 4.4;
+},
+salad(g,w,d,f,v){
+  pile(g,Math.round(40*area(w,d)),w,d,2,()=>mesh(new THREE.BoxGeometry(rr(.9,1.5),.08,rr(.7,1.2)),M(pick([0x9ccf5a,0x7fb648,0xc7e07a]),{roughness:.5})),f);
+  pile(g,Math.round(14*area(w,d)),w*.8,d*.8,2.2,()=>mesh(new THREE.SphereGeometry(.28,10,8),M(pick([0xe03a3a,0xf0c12c,0x5a3a8a,0xffffff]),{roughness:.35})),f);
+  return 4.6;
+},
+meat(g,w,d,f,v){
+  const cols={dark:[0x6a3520,0x7b4126,0x5a2c1a],red:[0xa8341c,0xb8431f,0x8f2a16],light:[0xc9935a,0xb88048,0xd8a56a],chicken:[0xb5622c,0xa4521f,0xc8743a]}[v]||[0x6a3520,0x7b4126,0x5a2c1a];
+  pile(g,Math.round(34*area(w,d)/2.6),w,d,2.2,()=>mesh(new THREE.BoxGeometry(rr(1.6,2.4),.22,rr(1,1.5)),M(pick(cols),{roughness:.35})),f);
+  pile(g,Math.round(20*area(w,d)/2.6),w*.9,d*.9,2.4,()=>mesh(new THREE.TorusGeometry(.7,.08,6,16,Math.PI),M(0xefe2c4,{roughness:.3,transparent:true,opacity:.9})),f);
+  pile(g,Math.round(26*area(w,d)/2.6),w*.9,d*.9,2.6,()=>mesh(new THREE.CylinderGeometry(.14,.14,.6,8),M(0x4c9a37)),f);
+  pile(g,Math.round(40*area(w,d)/2.6),w*.9,d*.9,2.6,()=>mesh(new THREE.SphereGeometry(.07,5,4),M(0xf3e6c8)),f);
+  return w>8?5:4.4;
+},
+braise(g,w,d,f,v){ // 찜·조림: chunky pieces with glaze, eggs if 메추리알/계란
+  pile(g,Math.round(16*area(w,d)/1.6),w*.9,d*.9,2.2,()=>mesh(new THREE.DodecahedronGeometry(rr(.6,.9)),M(pick([0x7a3a1e,0x8a4524,0x6a3018]),{roughness:.25})),f);
+  if(v==='egg')pile(g,Math.round(8*area(w,d)/1.6),w*.8,d*.8,2.4,()=>{const e=mesh(new THREE.SphereGeometry(.45,14,10),M(0xb07a45,{roughness:.3}));e.scale.y=1.2;return e},f);
+  else pile(g,Math.round(10*area(w,d)/1.6),w*.8,d*.8,2.2,()=>mesh(new THREE.BoxGeometry(.8,.6,.8),M(pick([0xe0a050,0xf3e3c3]),{roughness:.4})),f);
+  return w>8?5:4.4;
+},
+noodle(g,w,d,f,v){
+  const k=area(w,d)/2.6;
+  if(v==='fusilli'){
+    const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push(new THREE.Vector3(Math.cos(t*14)*.28,t*1.4-.7,Math.sin(t*14)*.28))}
+    const fg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),48,.13,6);const pm=[M(0xe7a94b,{roughness:.5}),M(0xd88a3a,{roughness:.5})];
+    pile(g,Math.round(60*k),w,d,2.4,()=>mesh(fg,pick(pm)),f);
+  }else{
+    const col={red:[0xc84a26,0xd65a30],black:[0x3a2614,0x4a3018],white:[0xf3ead6,0xe9dfc8],yellow:[0xe8c36a,0xdcb258]}[v]||[0xe8c36a,0xdcb258];
+    for(let i=0;i<Math.round(40*k);i++){const p=[];let x=rr(-w*.35,w*.35),z=rr(-d*.35,d*.35);
+      for(let j=0;j<6;j++){p.push(new THREE.Vector3(x,f+.4+rr(0,1.6)*(1-Math.abs(x)/w),z));x+=rr(-1.4,1.4);z+=rr(-1.4,1.4);x=Math.max(-w*.45,Math.min(w*.45,x));z=Math.max(-d*.45,Math.min(d*.45,z))}
+      g.add(mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),30,.09,5),M(pick(col),{roughness:.45})))}
+  }
+  if(v==='fusilli'||v==='meatball')pile(g,Math.round(9*k),w*.85,d*.85,2.8,()=>mesh(new THREE.SphereGeometry(.62,16,12),M(0x6e3a22,{roughness:.75})),f);
+  pile(g,Math.round(24*k),w,d,2.4,()=>mesh(new THREE.BoxGeometry(.7,.15,.35),M(pick([0xd8322a,0x3c8a34,0xf0c12c]),{roughness:.4})),f);
+  return w>8?5.2:4.6;
+},
+fried(g,w,d,f,v){ // 튀김·까스·치킨·강정
+  const k=area(w,d);
+  if(v==='cutlet'){for(let i=0;i<Math.min(4,Math.round(2*k));i++){const m=mesh(new THREE.BoxGeometry(w*.38,.5,d*.42),M(pick([0xc8862e,0xb8762a]),{roughness:.95}),[rr(-w*.2,w*.2),f+.4+i*.45,rr(-d*.2,d*.2)]);m.rotation.y=rr(-.4,.4);g.add(m)}
+    pile(g,Math.round(20*k),w*.6,d*.6,1.6,()=>mesh(new THREE.BoxGeometry(.5,.08,.12),M(0x5a2a14,{roughness:.2})),f+.8);}
+  else pile(g,Math.round(14*k),w*.9,d*.9,2,()=>{const m=mesh(new THREE.DodecahedronGeometry(rr(.6,.95),1),M(pick(v==='glazed'?[0xb8421f,0xa8381a,0xc4552a]:v==='dumpling'?[0xf1e6cf,0xe9dcc0]:[0xd89a3a,0xc8862e,0xe0a848]),{roughness:v==='glazed'?.25:v==='dumpling'?.5:.95}));m.scale.y=.8;return m},f);
+  pile(g,Math.round(10*k),w*.8,d*.8,2.2,()=>mesh(new THREE.SphereGeometry(.06,5,4),M(0xf5ead0)),f);
+  return 4.6;
+},
+jeon(g,w,d,f,v){
+  const cols={egg:[0xebb94a,0xe6ad3e],green:[0x8fae4a,0x7f9e3c],red:[0xd2622e,0xc8562a],brown:[0xb8823e,0xa8722e]}[v]||[0xebb94a,0xe6ad3e];
+  const jg=new THREE.CylinderGeometry(1,1,1,24);
+  for(let i=0;i<5;i++){const m=mesh(jg,M(pick(cols),{roughness:.45}));
+    m.scale.set(w*.23,.5,d*.17);m.position.set(rr(-w*.25,w*.25),f+.4+i*.32,rr(-d*.25,d*.2));m.rotation.set(rr(-.15,.15),rr(0,3),rr(-.15,.15));g.add(m);
+    for(let j=0;j<6;j++)g.add(mesh(new THREE.BoxGeometry(.25,.05,.12),M(pick([0x3d8a30,0xd8322a])),[m.position.x+rr(-1,1),m.position.y+.27,m.position.z+rr(-.7,.7)]))}
+  if(v!=='nosauce'){g.add(mesh(new THREE.CylinderGeometry(1,.8,.8,24),M(0xffffff,{roughness:.3}),[w*.4,f+.4,d*.37]));
+    const s=mesh(new THREE.CircleGeometry(.85,24),M(0x3a1d0e,{roughness:.1}),[w*.4,f+.75,d*.37]);s.rotation.x=-Math.PI/2;g.add(s)}
+  return 4.6;
+},
+skewer(g,w,d,f,v){
+  const L=Math.min(w,d*1.4)*1.25,n=Math.max(3,Math.round(L/1.7));
+  for(let s=0;s<3;s++){const k=new THREE.Group();k.position.set(-.2,f+.7+s*.35,(s-1)*d*.32);k.rotation.y=.25+s*.08;
+    const st=mesh(new THREE.CylinderGeometry(.07,.07,L+.8,6),M(0xd9b98a));st.rotation.z=Math.PI/2;k.add(st);
+    for(let i=0;i<n;i++){k.add(mesh(new THREE.BoxGeometry(1.15,.9,.9),M(pick(v==='plain'?[0xf3ead6,0xeee2c8]:v==='sausage'?[0xb8562e,0xa84a26]:[0xb8421f,0xa8381a]),{roughness:.25}),[(i-(n-1)/2)*(L/n),0,0]));
+      for(let j=0;j<3;j++)k.add(mesh(new THREE.SphereGeometry(.06,5,4),M(0xf5ead0),[(i-(n-1)/2)*(L/n)+rr(-.4,.4),.47,rr(-.35,.35)]))}
+    g.add(k)}
+  return 4.4;
+},
+tofu(g,w,d,f,v){
+  pile(g,Math.round(10*area(w,d)),w*.8,d*.8,1.4,()=>mesh(new THREE.BoxGeometry(1.5,.7,1.2),M(v==='braised'?pick([0xc8803a,0xb8702e]):pick([0xf6efe0,0xefe6d2]),{roughness:.5})),f);
+  pile(g,Math.round(16*area(w,d)),w*.7,d*.7,1.9,()=>mesh(new THREE.CylinderGeometry(.14,.14,.12,8),M(0x4c9a37)),f);
+  return 4.4;
+},
+egg(g,w,d,f,v){ // 계란말이·찜·후라이
+  if(v==='roll')for(let i=0;i<Math.round(6*area(w,d));i++){const m=mesh(new THREE.BoxGeometry(1.1,1.1,2.6),M(pick([0xf2cf5a,0xeec24a]),{roughness:.5}),[(i%4-1.5)*1.25,f+.6+Math.floor(i/4)*.4,(Math.floor(i/4)-.5)*2.7]);g.add(m)}
+  else{const m=mesh(new THREE.SphereGeometry(1,24,12,0,Math.PI*2,0,Math.PI/2),M(0xf4d468,{roughness:.6}));m.scale.set(w*.4,1.2,d*.4);m.position.y=f;g.add(m)}
+  return 4.4;
+},
+fish(g,w,d,f,v){
+  const n=Math.max(1,Math.round(area(w,d)*1.2));
+  for(let i=0;i<n;i++){const m=mesh(new THREE.SphereGeometry(1,20,10),M(pick([0xb8763a,0xa8662e]),{roughness:.6}));m.scale.set(w*.32,.5,d*.16);m.position.set(rr(-.5,.5),f+.5+i*.5,(i-(n-1)/2)*d*.32);m.rotation.y=rr(-.3,.3);g.add(m)}
+  return 4.4;
+},
+dessert(g,w,d,f,v){
+  if(v==='fruit'){for(let i=0;i<3;i++){const m=mesh(new THREE.SphereGeometry(1.3,24,16),M(pick([0xf08a1c,0xf29a2a]),{roughness:.7}),[(i-1)*2.4,1.2,rr(-.6,.6)]);m.scale.y=.85;g.add(m)}return 4.2}
+  if(v==='drink'){g.add(mesh(new THREE.BoxGeometry(2.4,3.6,2.4),M(0xffffff,{roughness:.5}),[0,1.8,0]));const r=mesh(new THREE.ConeGeometry(1.7,1,4),M(0xffffff),[0,4.1,0]);r.rotation.y=Math.PI/4;g.add(r);
+    g.add(mesh(new THREE.BoxGeometry(2.42,1.2,2.42),M(0x3a7ad8,{roughness:.4}),[0,1.6,0]));return 6.4}
+  if(v==='yogurt'){g.add(mesh(new THREE.CylinderGeometry(1.6,1.3,2.6,24),M(0xffffff,{roughness:.4}),[0,1.3,0]));const t=mesh(new THREE.CircleGeometry(1.6,24),M(0xe04a6a),[0,2.62,0]);t.rotation.x=-Math.PI/2;g.add(t);return 4.8}
+  if(v==='cookie'){for(let i=0;i<3;i++)g.add(mesh(new THREE.CylinderGeometry(1.5,1.5,.4,24),M(pick([0xc8904a,0xb8803a]),{roughness:.9}),[(i-1)*1.2,.25+i*.42,0]));return 4}
+  g.add(mesh(new THREE.CylinderGeometry(2,1.5,2.2,24,1,true),M(0xffffff,{roughness:.6,side:THREE.DoubleSide}),[0,1.1,0]));
+  g.add(mesh(new THREE.CylinderGeometry(1.95,1.5,2,24),M(0xb98b5a,{roughness:.8}),[0,1,0]));
+  const top=v==='choco'?0x4a2a18:v==='cream'?0xf6eee0:0x5a3622;
+  const cr=mesh(new THREE.SphereGeometry(2.05,32,16,0,Math.PI*2,0,Math.PI/2),M(0xf4e8d2,{roughness:.7}),[0,2.1,0]);cr.scale.y=.65;g.add(cr);
+  const co=mesh(new THREE.SphereGeometry(2.07,32,16,0,Math.PI*2,0,Math.PI/3.2),M(top,{roughness:1}),[0,2.1,0]);co.scale.y=.66;g.add(co);
+  return 5;
+},
+generic(g,w,d,f,v){
+  pile(g,Math.round(22*area(w,d)),w*.9,d*.9,1.8,()=>mesh(new THREE.DodecahedronGeometry(rr(.45,.75)),M(pick([0xb88a5a,0xc89a6a,0x9a7048]),{roughness:.5})),f);
+  return 4.4;
+}};
 
-// tofu egg jeon + green onion soy dip
-const egg=M(0xf2c64a,0.55),edge=M(0xd8962e,0.6);
-[[0.82,-2.55],[1.62,-2.5],[0.85,-1.75],[1.62,-1.7]].forEach(([x,z],k)=>{const y=.27+k*.04;add(new THREE.BoxGeometry(.72,.18,.55),egg,x,y,z,{r:[0,rnd(-.25,.25),rnd(-.06,.06)]});
- for(let j=0;j<4;j++)add(new THREE.BoxGeometry(.06,.02,.06),M(0x4f9a33,0.5),x+rnd(-.25,.25),y+.1,z+rnd(-.18,.18),{cs:false});
- add(new THREE.BoxGeometry(.74,.04,.57),edge,x,y-.08,z,{cs:false});});
-add(new THREE.CylinderGeometry(.3,.24,.16,20),M(0xffffff,0.4),1.25,.26,-0.95);
-add(new THREE.CylinderGeometry(.25,.25,.02,20),M(0x3b1f12,0.2),1.25,.33,-0.95,{cs:false});
-for(let i=0;i<8;i++)add(new THREE.BoxGeometry(.05,.02,.05),M(0x5aa63a,0.5),1.25+rnd(-.16,.16),.345,-0.95+rnd(-.16,.16),{cs:false});
+MENU.forEach(item=>{
+  const s=SLOTS[item.s]||SLOTS.ex0;const g=at(s[0],s[1]);
+  if(item.s&&item.s.startsWith('ex')){g.add(mesh(new THREE.CylinderGeometry(4.4,4,.45,40),steel,[0,.22,0]))}
+  const y=(B[item.k]||B.generic)(g,s[2],s[3],s[4],item.v);
+  label(g,y,item);
+});
 
-// kimchi
-for(let i=0;i<18;i++){const red=i%3!==0;add(new THREE.BoxGeometry(rnd(.45,.75),.06,rnd(.3,.5)),M(red?0xd2401f:0xe8c27a,0.5),3.75+rnd(-.7,.7),rnd(.2,.42),-1.95+rnd(-.9,.9),{r:[rnd(-.5,.5),rnd(0,3),rnd(-.5,.5)]});}
+// spoon & chopsticks
+{const g=at(0,15.5);
+ g.add(mesh(new THREE.BoxGeometry(14,.18,.55),steel,[-3,.1,0]));
+ const b=mesh(new THREE.SphereGeometry(1,20,12),steel,[5.2,.25,0]);b.scale.set(1.9,.28,1.25);g.add(b);
+ [1.1,1.6].forEach(z=>g.add(mesh(new THREE.BoxGeometry(19,.18,.22),steel,[0,.1,z])));}
 
-// dessert plate: ice tiramisu cupcake
-add(new THREE.CylinderGeometry(1.25,1.0,.12,40),M(0xffffff,0.35),7.1,.06,-1.6);
-add(new THREE.CylinderGeometry(.62,.46,.55,24,1,true),new THREE.MeshStandardMaterial({color:0x8a5a34,roughness:0.8,side:THREE.DoubleSide}),7.1,.4,-1.6);
-add(new THREE.CylinderGeometry(.6,.46,.5,24),M(0xc89a6a,0.8),7.1,.38,-1.6);
-add(new THREE.SphereGeometry(.62,24,12,0,Math.PI*2,0,Math.PI/2),M(0xf5ead2,0.6),7.1,.66,-1.6,{s:[1,.75,1]});
-add(new THREE.SphereGeometry(.4,24,8,0,Math.PI*2,0,Math.PI/2),M(0x5a3420,0.95),7.1,.92,-1.6,{s:[1,.35,1],cs:false});
-add(new THREE.BoxGeometry(.4,.08,.18),M(0x3a2216,0.5),7.1,1.15,-1.6,{r:[0,.5,.15],cs:false});
+const hasEx=MENU.some(m=>m.s&&m.s.startsWith('ex'));
+const cx=hasEx?0:3;
+const ctl=new THREE.OrbitControls(cam,renderer.domElement);
+ctl.enableDamping=true;ctl.minDistance=18;ctl.maxDistance=95;ctl.maxPolarAngle=Math.PI/2.08;
+ctl.autoRotate=!matchMedia('(prefers-reduced-motion:reduce)').matches;ctl.autoRotateSpeed=.8;
+const home=()=>{cam.position.set(cx,40,hasEx?52:46);ctl.target.set(cx,1.5,0);ctl.update()};home();
+const sb=document.getElementById('spin');sb.setAttribute('aria-pressed',ctl.autoRotate);
+sb.onclick=()=>{ctl.autoRotate=!ctl.autoRotate;sb.setAttribute('aria-pressed',ctl.autoRotate)};
+document.getElementById('reset').onclick=home;
+renderer.domElement.addEventListener('pointerdown',()=>{if(ctl.autoRotate){ctl.autoRotate=false;sb.setAttribute('aria-pressed','false')}});
 
-// musaengchae: spicy julienned radish on small plate
-add(new THREE.CylinderGeometry(1.0,.85,.1,36),M(0xffffff,0.35),7.1,.05,1.7);
-for(let i=0;i<40;i++)add(new THREE.BoxGeometry(rnd(.45,.75),.05,.05),M(i%4?0xec7a58:0xf4d8c4,0.5),7.1+rnd(-.55,.55),rnd(.14,.36),1.7+rnd(-.55,.55),{r:[rnd(-.3,.3),rnd(0,3.14),0],cs:false});
-for(let i=0;i<10;i++)add(new THREE.SphereGeometry(.03,6,4),M(0xf7f2e0,0.5),7.1+rnd(-.45,.45),.38,1.7+rnd(-.45,.45),{cs:false});
-
-// square tteok skewers on long plate
-add(new THREE.CylinderGeometry(1,0.85,.1,40),M(0xffffff,0.35),-7.3,.05,0,{s:[1.05,1,2.1]});
-const tteok=M(0xd8643a,0.3),stick=M(0xc49a63,0.8);
-[-7.75,-7.3,-6.85].forEach(x=>{add(new THREE.CylinderGeometry(.03,.03,3.0,6),stick,x,.3,-0.1,{r:[Math.PI/2,0,0]});
- for(let k=0;k<5;k++)add(new THREE.BoxGeometry(.34,.3,.34),tteok,x,.3,-1.0+k*.42,{r:[0,0,rnd(-.08,.08)]});});
-for(let i=0;i<14;i++)add(new THREE.SphereGeometry(.025,6,4),M(0xf3e6b0,0.5),-7.3+rnd(-.6,.6),.47,-0.1+rnd(-1,1),{cs:false});
-// ===== FOOD END =====
-
-// labels
-const pts=MENU.map(m=>new THREE.Vector3(...m.p));
-let show=true;const v=new THREE.Vector3();
-function place(){const w=stage.clientWidth,h=stage.clientHeight;
- pts.forEach((p,i)=>{v.copy(p).project(cam);const el=tagEls[i];
-  if(!show||v.z>1){el.style.display='none';return}
-  el.style.display='';el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-100%)`;
-  el.style.zIndex=String(1000-Math.round(v.z*1000));});}
-function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;
- cam.fov=w<600?52:38;cam.updateProjectionMatrix();}
-const ro=new ResizeObserver(size);ro.observe(stage);size();
-document.getElementById('tg').onclick=e=>{show=!show;e.currentTarget.textContent=show?'이름표 숨기기':'이름표 보이기';e.currentTarget.setAttribute('aria-pressed',show)};
-document.getElementById('rs').onclick=()=>{cam.position.copy(HOME);oc.target.copy(TGT);oc.update()};
-(function loop(){oc.update();R.render(S,cam);place();requestAnimationFrame(loop)})();
+function size(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h);lr.setSize(w,h);cam.aspect=w/h;
+ cam.zoom=w<560?1/1.35:1;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(view);size();
+(function loop(){requestAnimationFrame(loop);ctl.update();renderer.render(scene,cam);lr.render(scene,cam)})();
 }
 }
 </script>
