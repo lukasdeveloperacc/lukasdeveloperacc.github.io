@@ -44,6 +44,19 @@ footer{margin-top:56px;color:var(--sub);font-size:13px}
 .meat{background:radial-gradient(circle at 50% 45%,#b5622c,#7a3a1e)}
 .egg{background:radial-gradient(circle at 50% 45%,#c08a52,#7a3a1e)}
 .bowl{position:absolute;right:-26%;top:46%;width:30%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#c0391f 0 58%,#d4dadd 60% 100%);box-shadow:0 8px 14px rgba(80,50,20,.25)}
+
+.t-dday{background:linear-gradient(135deg,#dbe8ff,#a9c2f2)}
+.cal{width:42%;aspect-ratio:1;background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 18px rgba(30,50,100,.22)}
+.cal b{background:#3b6fd8;color:#fff;font:400 clamp(14px,2.2vw,18px) Jua,sans-serif;text-align:center;padding:6px 0}
+.cal strong{flex:1;display:grid;place-items:center;font:400 clamp(26px,4.4vw,38px) Jua,sans-serif;color:#1d2f57}
+.t-focus{background:linear-gradient(135deg,#ffe3d6,#f5a98a)}
+.ring{width:44%;aspect-ratio:1;border-radius:50%;background:conic-gradient(#e2552b 0 72%,rgba(255,255,255,.55) 72% 100%);display:grid;place-items:center;box-shadow:0 10px 18px rgba(120,40,10,.22)}
+.ring span{width:78%;aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font:400 clamp(22px,3.6vw,30px) Jua,sans-serif;color:#3a1a10}
+.t-word{background:linear-gradient(135deg,#dff3e4,#9fd6ae)}
+.flash{position:relative;width:46%;aspect-ratio:3/2}
+.flash i{position:absolute;inset:0;background:#fff;border-radius:12px;box-shadow:0 6px 14px rgba(20,70,40,.18);display:grid;place-items:center;font:400 normal clamp(22px,3.6vw,30px) Jua,sans-serif;color:#1d4a2c}
+.flash i:nth-child(1){transform:rotate(-9deg) translate(-8%,4%)}
+.flash i:nth-child(2){transform:rotate(5deg) translate(6%,2%)}
 </style>
 </head>
 <body>
@@ -68,6 +81,45 @@ footer{margin-top:56px;color:var(--sub);font-size:13px}
           <h2>식단 브리핑</h2>
           <p>여양고 급식을 나이스에서 가져와 돌려볼 수 있는 3D 급식판으로 보여줘. 좋아하는 반찬엔 표시도 붙어.</p>
           <div class="tags"><span>3D</span><span>Three.js</span><span>급식</span></div>
+          <span class="go">들어가기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="dday/">
+        <div class="thumb t-dday" aria-hidden="true">
+          <div class="cal"><b>12월</b><strong>D-day</strong></div>
+        </div>
+        <div class="body">
+          <h2>여양고 D-day</h2>
+          <p>12월 학사일정에서 다가오는 시험·행사까지 며칠 남았는지 D-day로 보여줘.</p>
+          <div class="tags"><span>학사일정</span><span>나이스</span></div>
+          <span class="go">들어가기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="focus/">
+        <div class="thumb t-focus" aria-hidden="true">
+          <div class="ring"><span>25:00</span></div>
+        </div>
+        <div class="body">
+          <h2>focus 집중 타이머</h2>
+          <p>과목을 골라 25분 집중하면 오늘 과목별 공부 시간이 쌓이는 뽀모도로 타이머.</p>
+          <div class="tags"><span>뽀모도로</span><span>공부</span></div>
+          <span class="go">들어가기 →</span>
+        </div>
+      </a>
+    </li>
+    <li>
+      <a class="card" href="word/">
+        <div class="thumb t-word" aria-hidden="true">
+          <div class="flash"><i></i><i></i><i>word</i></div>
+        </div>
+        <div class="body">
+          <h2>오늘의 영단어</h2>
+          <p>하루 5개 영단어를 뒤집기 카드로 외우고, 카카오톡으로 받아 복습해.</p>
+          <div class="tags"><span>영어</span><span>플래시카드</span></div>
           <span class="go">들어가기 →</span>
         </div>
       </a>
