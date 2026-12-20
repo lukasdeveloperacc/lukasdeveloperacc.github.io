@@ -26,7 +26,7 @@ header p{margin:4px 0 0;color:var(--sub)}
 </style>
 <header>
   <div>
-    <h1>12월 21일 중식, 이렇게 나와</h1>
+    <h1>오늘 중식, 이렇게 나와</h1>
     <p>2026년 12월 21일 (월) · 여양고 · 드래그로 돌리고, 휠·핀치로 확대</p>
   </div>
   <div class="kcal"><b>1061.0</b> kcal</div>
@@ -80,7 +80,7 @@ aside .note{margin:12px 0 0;font-size:13px;color:var(--sub)}
 <script>
 {
 // filled by scripts/build_tray.py — each item: n name, a allergy, k kind, v variant, s slot, t like|nope, tt tag text
-const MENU=[{"n": "양념장", "a": "5.6.9.13", "k": "generic", "v": "", "t": "", "tt": "", "s": "top2"}, {"n": "친환경혼합잡곡밥", "a": "5", "k": "rice", "v": "mixed", "t": "", "tt": "", "s": "bot0"}, {"n": "마라부대찌개", "a": "1.2.5.6.9.10.12.13.15.16.18", "k": "soup", "v": "red", "t": "nope", "tt": "라면사리 주의", "s": "bowl"}, {"n": "메추리알어묵볶음", "a": "1.5.6", "k": "braise", "v": "egg", "t": "", "tt": "", "s": "bot1"}, {"n": "소떡갈떡", "a": "5.6.13", "k": "skewer", "v": "glazed", "t": "like", "tt": "튀김꼬치 최애", "s": "top3"}, {"n": "굴소스간장닭윙조림", "a": "5.6.13.15.18", "k": "meat", "v": "chicken", "t": "", "tt": "", "s": "bot2"}, {"n": "청귤 수비드 연어구이 · 대파채", "a": "", "k": "fish", "v": "fruit", "t": "", "tt": "", "s": "top1"}, {"n": "배추김치", "a": "", "k": "kimchi", "v": "", "t": "", "tt": "", "s": "top0"}, {"n": "우리쌀 츄잉도넛", "a": "1.2.5.6", "k": "dessert", "v": "cookie", "t": "like", "tt": "튀긴 도넛", "s": "side"}, {"n": "요구르트-저당", "a": "2", "k": "dessert", "v": "yogurt", "t": "", "tt": "", "s": "ex0"}];
+const MENU=[{"n": "양념장", "a": "5.6.9.13", "k": "generic", "v": "", "t": "", "tt": "", "s": "top2"}, {"n": "친환경혼합잡곡밥", "a": "5", "k": "rice", "v": "mixed", "t": "", "tt": "", "s": "bot0"}, {"n": "마라부대찌개", "a": "1.2.5.6.9.10.12.13.15.16.18", "k": "soup", "v": "red", "t": "", "tt": "", "s": "bowl"}, {"n": "메추리알어묵볶음", "a": "1.5.6", "k": "braise", "v": "egg", "t": "", "tt": "", "s": "bot1"}, {"n": "소떡갈떡", "a": "5.6.13", "k": "skewer", "v": "glazed", "t": "like", "tt": "떡꼬지 최애", "s": "top3"}, {"n": "굴소스간장닭윙조림", "a": "5.6.13.15.18", "k": "braise", "v": "", "t": "", "tt": "", "s": "bot2"}, {"n": "청귤 수비드 연어구이 · 대파채", "a": "", "k": "fish", "v": "fruit", "t": "", "tt": "", "s": "top1"}, {"n": "배추김치", "a": "", "k": "kimchi", "v": "", "t": "", "tt": "", "s": "top0"}, {"n": "우리쌀 츄잉도넛", "a": "1.2.5.6", "k": "dessert", "v": "cookie", "t": "like", "tt": "튀김 도넛", "s": "side"}, {"n": "요구르트-저당", "a": "2", "k": "dessert", "v": "drink", "t": "", "tt": "", "s": "ex0"}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('menu').innerHTML=MENU.map(m=>`<li><span>${esc(m.n)}${m.tt?`<span class="tag">${esc(m.tt)}</span>`:''}</span><small>${m.a?'('+esc(m.a)+')':''}</small></li>`).join('');
 
